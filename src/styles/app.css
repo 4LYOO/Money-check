@@ -203,7 +203,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: var(--accent);
+  color: var(--tab-active);
   transition: transform 0.35s var(--ease-spring);
 }
 .add-button:active {
@@ -245,7 +245,7 @@
   justify-content: center;
   gap: 3px;
   --hl: 0;
-  color: color-mix(in srgb, var(--accent) calc(var(--hl) * 100%), var(--text-2));
+  color: color-mix(in srgb, var(--tab-active) calc(var(--hl) * 100%), var(--text-2));
 }
 
 .tabbar-item .tabbar-icon {
