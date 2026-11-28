@@ -2391,3 +2391,66 @@
 :root:not([data-theme='dark']) .segbar-part.ink-dark-light {
   color: #191919;
 }
+
+/* =========================================================================
+   Sauvegarde
+   ========================================================================= */
+.backup-intro {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14px;
+  color: var(--text-2);
+}
+.backup-intro strong {
+  color: var(--text);
+}
+.backup-ready {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  color: var(--positive);
+}
+.backup-ready strong {
+  color: var(--text);
+  font-size: var(--fs-headline);
+}
+.backup-ready p {
+  font-size: 13px;
+  color: var(--text-2);
+  margin-bottom: 6px;
+  word-break: break-word;
+}
+.form-error {
+  color: var(--danger);
+  font-size: 14px;
+  text-align: center;
+}
+.reminder-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 12px 14px 6px;
+}
+.reminder-card .reminder-actions {
+  grid-column: 2;
+  justify-content: flex-end;
+}
+.reminder-card .row-label {
+  font-size: 15px;
+}
+.reminder-actions {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+.reminder-actions .text-button {
+  font-size: 14px;
+}
+.reminder-actions .is-secondary {
+  color: var(--text-2);
+  font-weight: 500;
+}

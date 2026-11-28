@@ -9,6 +9,9 @@ import { MoneyRow, TextRow } from '../../components/ui/Form'
 import { DEFAULT_ACCOUNTS } from '../../data/defaults'
 import { completeOnboarding } from '../../data/setup'
 import { requestPersistentStorage } from '../../lib/pwa'
+import { RestoreBackup } from '../reglages/Sauvegarde'
+import { usePersons } from '../../data/hooks'
+import { setCurrentPersonId } from '../../data/device'
 
 interface DraftAccount {
   key: number
@@ -22,6 +25,77 @@ interface DraftAccount {
 const STEPS = 4
 
 export function Onboarding() {
+  const [restoring, setRestoring] = useState(false)
+  if (restoring) return <RestoreOnboarding onCancel={() => setRestoring(false)} />
+  return <NewOnboarding onRestore={() => setRestoring(true)} />
+}
+
+/** Nouveau téléphone, données existantes : restaurer une sauvegarde puis choisir qui utilise ce téléphone. */
+function RestoreOnboarding({ onCancel }: { onCancel: () => void }) {
+  const [restored, setRestored] = useState(false)
+  const persons = usePersons()
+  const [me, setMe] = useState<string | null>(null)
+  return (
+    <div className="onboarding">
+      <div className="onboarding-top">
+        <button className="icon-button sheet-back" onClick={onCancel} aria-label="Retour">
+          <ChevronLeft size={22} strokeWidth={2} />
+        </button>
+        <span />
+        <span style={{ width: 44 }} />
+      </div>
+      <div key={restored ? 'who' : 'file'} className="onboarding-body">
+        {!restored ? (
+          <>
+            <header className="onboarding-title">
+              <h1>Restaurer une sauvegarde</h1>
+              <p>Choisissez le fichier de sauvegarde et saisissez son mot de passe.</p>
+            </header>
+            <RestoreBackup onRestored={() => setRestored(true)} />
+          </>
+        ) : persons && persons.length > 0 ? (
+          <>
+            <header className="onboarding-title">
+              <h1>Qui utilise ce téléphone ?</h1>
+              <p>Vos données sont restaurées. Les dépenses saisies ici lui seront attribuées.</p>
+            </header>
+            <div className="choice-list" role="radiogroup">
+              {persons.map((p) => (
+                <button
+                  key={p.id}
+                  role="radio"
+                  aria-checked={me === p.id}
+                  className={`choice glass${me === p.id ? ' is-selected' : ''}`}
+                  onClick={() => setMe(p.id)}
+                >
+                  <span className="avatar">{p.name.charAt(0).toUpperCase()}</span>
+                  <strong>{p.name}</strong>
+                </button>
+              ))}
+            </div>
+            <div className="onboarding-actions">
+              <button
+                className="btn btn-primary btn-block"
+                disabled={!me}
+                onClick={async () => {
+                  if (!me) return
+                  await setCurrentPersonId(me)
+                  void requestPersistentStorage()
+                }}
+              >
+                Terminer
+              </button>
+            </div>
+          </>
+        ) : (
+          <p className="form-error">Cette sauvegarde ne contient aucune personne.</p>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function NewOnboarding({ onRestore }: { onRestore: () => void }) {
   const [step, setStep] = useState(0)
   const [dir, setDir] = useState<'fwd' | 'back'>('fwd')
   const [names, setNames] = useState<[string, string]>(['', ''])
@@ -120,6 +194,9 @@ export function Onboarding() {
             <div className="onboarding-actions">
               <button className="btn btn-primary btn-block" onClick={() => go(1)}>
                 Commencer
+              </button>
+              <button className="btn btn-secondary btn-block" onClick={onRestore}>
+                Restaurer une sauvegarde
               </button>
             </div>
           </>

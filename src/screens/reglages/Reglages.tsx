@@ -3,7 +3,7 @@
  * Les sections Revenus récurrents, Synchro, Import CSV et Sauvegarde arriveront avec leurs étapes.
  */
 import { useEffect, useState } from 'react'
-import { Banknote, Bell, HardDrive, Info, Landmark, Moon, ShieldCheck, Smartphone, Sun, SunMoon, Tags, Users } from 'lucide-react'
+import { Archive, ArchiveRestore, Banknote, Bell, HardDrive, Info, Landmark, Moon, ShieldCheck, Smartphone, Sun, SunMoon, Tags, Users } from 'lucide-react'
 import { Segmented } from '../../components/ui/Segmented'
 import { Group, money, NavRow } from '../../components/ui/Form'
 import { useAccounts, useCategoryTree, useCurrentPersonId, useIncomes, usePersons, useSettings } from '../../data/hooks'
@@ -16,6 +16,7 @@ import { CompteEdit } from './CompteEdit'
 import { Categories } from './Categories'
 import { CategorieEdit } from './CategorieEdit'
 import { Alerte } from './Alerte'
+import { ExportBackup, lastBackupLabel, RestoreBackup, useLastBackup } from './Sauvegarde'
 import { Revenus } from './Revenus'
 import { IncomeForm } from '../saisie/IncomeForm'
 import { RevenuEdit } from './Revenus'
@@ -54,6 +55,12 @@ export function SettingsRouter({ route, navigate, back, isBack, theme, onThemeCh
     case 'alerte':
       page = <Alerte done={back} />
       break
+    case 'export':
+      page = <ExportBackup />
+      break
+    case 'restore':
+      page = <RestoreBackup />
+      break
     case 'revenus':
       page = <Revenus navigate={navigate} />
       break
@@ -91,6 +98,7 @@ function ReglagesRoot({
   const cats = useCategoryTree()
   const settings = useSettings()
   const incomes = useIncomes()
+  const lastBackup = useLastBackup()
   const me = persons?.find((p) => p.id === meId)
   const partner = persons?.find((p) => p.id !== meId)
 
@@ -140,6 +148,17 @@ function ReglagesRoot({
           value={settings ? money(settings.alertThresholdCents) : ''}
           onClick={() => navigate({ name: 'alerte' })}
         />
+      </Group>
+
+      <Group title="Sauvegarde" footer="Fichier chiffré par un mot de passe, à ranger où vous voulez.">
+        <NavRow
+          icon={Archive}
+          iconColor="#22b3a0"
+          label="Exporter une sauvegarde"
+          sub={`Dernière : ${lastBackupLabel(lastBackup)}`}
+          onClick={() => navigate({ name: 'export' })}
+        />
+        <NavRow icon={ArchiveRestore} iconColor="#7a869c" label="Restaurer une sauvegarde" onClick={() => navigate({ name: 'restore' })} />
       </Group>
 
       <section className="group">

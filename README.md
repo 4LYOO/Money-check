@@ -17,7 +17,8 @@ Le cahier des charges complet est dans [`docs/cahier-des-charges.md`](docs/cahie
 | 5 | Budgets : jauges par catégorie, détail et budget modifiable, fixes & abonnements, coût annuel | Fait |
 | 6 | Objectifs : progression, versements, rythme nécessaire ou date estimée | Fait |
 | 7 | Stats : 10 graphiques interactifs, filtre de période, vue tableau | Fait |
-| 8 – 11 | Sauvegarde, synchro, import CSV, finitions | À faire |
+| 8 | Sauvegarde : export chiffré (mot de passe), restauration par fusion, rappel après 30 jours | Fait |
+| 9 – 11 | Synchro, import CSV, finitions | À faire |
 
 ## Développement
 
