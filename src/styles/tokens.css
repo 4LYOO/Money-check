@@ -104,12 +104,13 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  /* Sombre : base noire neutre, lueurs grises très discrètes (pour que le verre ait du relief) */
+  /* Sombre « Noir et lueurs » : fond noir, lueurs colorées atténuées derrière le verre
+     (même principe que le mode clair : le verre a quelque chose à réfracter) */
   --bg: #000000;
-  --blob-1: rgba(255, 255, 255, 0.075);
-  --blob-2: rgba(255, 255, 255, 0.05);
-  --blob-3: rgba(255, 255, 255, 0.055);
-  --blob-4: rgba(255, 255, 255, 0.04);
+  --blob-1: rgba(94, 92, 230, 0.26); /* indigo */
+  --blob-2: rgba(255, 55, 95, 0.13); /* rose */
+  --blob-3: rgba(48, 176, 199, 0.18); /* turquoise */
+  --blob-4: rgba(255, 159, 10, 0.1); /* ambre */
 
   --text: #f5f5f7;
   --text-2: rgba(235, 235, 245, 0.64);
@@ -123,15 +124,16 @@
   --warning: #ffb547;
   --danger: #ff6b74;
 
-  --glass-bg-top: rgba(44, 44, 46, 0.56);
-  --glass-bg-bottom: rgba(26, 26, 28, 0.5);
-  --glass-strong-top: rgba(52, 52, 55, 0.8);
-  --glass-strong-bottom: rgba(30, 30, 32, 0.74);
-  --glass-rim: rgba(255, 255, 255, 0.26);
-  --glass-rim-low: rgba(255, 255, 255, 0.04);
-  --glass-edge: rgba(255, 255, 255, 0.08);
-  --glass-veil: rgba(0, 0, 0, 0.12);
-  --bubble-bg: rgba(255, 255, 255, 0.14);
+  /* Verre translucide teinté de blanc (laisse passer les lueurs) */
+  --glass-bg-top: rgba(255, 255, 255, 0.085);
+  --glass-bg-bottom: rgba(255, 255, 255, 0.035);
+  --glass-strong-top: rgba(58, 58, 62, 0.72);
+  --glass-strong-bottom: rgba(28, 28, 31, 0.68);
+  --glass-rim: rgba(255, 255, 255, 0.3);
+  --glass-rim-low: rgba(255, 255, 255, 0.05);
+  --glass-edge: rgba(255, 255, 255, 0.07);
+  --glass-veil: rgba(0, 0, 0, 0.18);
+  --bubble-bg: rgba(255, 255, 255, 0.16);
 
   --shadow-card:
     0 20px 44px -18px rgba(0, 0, 0, 0.7),
