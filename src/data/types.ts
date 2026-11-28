@@ -91,10 +91,18 @@ export interface Recurring extends SyncFields {
   startDate: IsoDate
   accountId: Id
   categoryId: Id
+  subcategoryId: Id | null
+  /** Besoin ou Envie, reporté sur chaque dépense générée. */
+  kind: NeedOrWant
   type: 'fixe' | 'abonnement'
-  /** Fin d'engagement, facultative. */
+  /** Fin d'engagement, facultative (information : la charge continue après). */
   commitmentEndDate: IsoDate | null
   status: 'actif' | 'pause'
+  /**
+   * Date à partir de laquelle les dépenses sont générées : jour de création, ou jour de reprise
+   * après une pause. Évite de remplir le passé à la création ou pendant une pause.
+   */
+  activeSince: IsoDate
 }
 
 export type IncomeSource = 'salaire' | 'aide' | 'prime' | 'remboursement' | 'autre'

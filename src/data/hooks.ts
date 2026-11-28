@@ -6,6 +6,8 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from './db'
 import { settingsFromRecords } from './settings'
 import { merchantsFromExpenses } from './expenses'
+import { accountAlerts } from '../domain/alerts'
+import { todayIso } from '../lib/dates'
 import type { Category } from './types'
 
 const byOrder = <T extends { order: number }>(a: T, b: T) => a.order - b.order
@@ -87,5 +89,34 @@ export function useDefaultAccountId() {
     const me = (await db.device.get('personId'))?.value as string | undefined
     const accounts = (await db.accounts.filter((a) => a.deletedAt === null).toArray()).sort((a, b) => a.order - b.order)
     return (accounts.find((a) => a.ownerId === me) ?? accounts[0])?.id ?? null
+  })
+}
+
+export function useRecurrings() {
+  return useLiveQuery(async () =>
+    (await db.recurrings.filter((r) => r.deletedAt === null).toArray()).sort(
+      (a, b) => a.dayOfMonth - b.dayOfMonth || a.name.localeCompare(b.name),
+    ),
+  )
+}
+
+/** Dépenses (non supprimées) entre deux dates incluses. */
+export function useExpensesBetween(from: string, to: string) {
+  return useLiveQuery(
+    () => db.expenses.where('date').between(from, to, true, true).filter((e) => e.deletedAt === null).toArray(),
+    [from, to],
+  )
+}
+
+/** Alertes « compte juste » du jour. */
+export function useAccountAlerts() {
+  return useLiveQuery(async () => {
+    const [accounts, recurrings, incomes, settings] = await Promise.all([
+      db.accounts.toArray(),
+      db.recurrings.toArray(),
+      db.incomes.toArray(),
+      db.settings.toArray(),
+    ])
+    return accountAlerts(accounts, recurrings, incomes, settingsFromRecords(settings).alertThresholdCents, todayIso())
   })
 }

@@ -2,7 +2,7 @@
  * Coque de l'application : fond vivant, pages (glissement entre onglets),
  * barre d'onglets flottante, bouton « + » de saisie et bouton Réglages accessibles partout.
  */
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Plus, Settings } from 'lucide-react'
 import { LiveBackground } from './components/ui/LiveBackground'
 import { Pager } from './components/navigation/Pager'
@@ -22,6 +22,11 @@ import { SettingsRouter } from './screens/reglages/Reglages'
 import { ROUTE_TITLES, type SettingsRoute } from './screens/reglages/routes'
 import { Onboarding } from './screens/onboarding/Onboarding'
 import { useCurrentPersonId } from './data/hooks'
+import { generateDueExpenses } from './data/recurring'
+import { useSheetStack } from './lib/useSheetStack'
+import { ChargesList } from './screens/charges/ChargesList'
+import { ChargeEdit } from './screens/charges/ChargeEdit'
+import type { ChargesRoute } from './screens/charges/routes'
 
 
 export function App() {
@@ -44,7 +49,18 @@ function MainApp() {
   const [saisieOpen, setSaisieOpen] = useState(false)
   const [saisieMode, setSaisieMode] = useState<SaisieMode>('expense')
   const [saisieTarget, setSaisieTarget] = useState<SaisieTarget>(null)
-  const sheetOpen = settingsOpen || saisieOpen
+  const [chargesOpen, setChargesOpen] = useState(false)
+  const charges = useSheetStack<ChargesRoute>({ name: 'list' })
+  const sheetOpen = settingsOpen || saisieOpen || chargesOpen
+
+  // Prélèvements arrivés à échéance : générés à l'ouverture et à chaque retour au premier plan
+  useEffect(() => {
+    const run = () => void generateDueExpenses().catch(() => {})
+    run()
+    const onVisible = () => document.visibilityState === 'visible' && run()
+    document.addEventListener('visibilitychange', onVisible)
+    return () => document.removeEventListener('visibilitychange', onVisible)
+  }, [])
   const [theme, setTheme] = useTheme()
   // Position continue des pages (ex. 2.35 pendant un glissement), partagée avec la barre.
   const pos = useRef(new MotionValue(0)).current
@@ -78,9 +94,32 @@ function MainApp() {
     setSaisieMode(target.type)
     setSaisieOpen(true)
   }, [])
+  const closeCharges = useCallback(() => setChargesOpen(false), [])
+  const resetCharges = charges.reset
+  const calendarActions = useMemo(
+    () => ({
+      openExpense: (id: string) => openEdit({ type: 'expense', id }),
+      openIncome: (id: string) => openEdit({ type: 'income', id }),
+      manageCharges: () => {
+        resetCharges([{ name: 'list' }])
+        setChargesOpen(true)
+      },
+      openCharge: (id: string) => {
+        resetCharges([{ name: 'list' }, { name: 'edit', id }])
+        setChargesOpen(true)
+      },
+    }),
+    [openEdit, resetCharges],
+  )
   const pages = useMemo(
-    () => [<Accueil onOpen={openEdit} />, <Calendrier />, <Budgets />, <Objectifs />, <Stats />],
-    [openEdit],
+    () => [
+      <Accueil onOpen={openEdit} />,
+      <Calendrier actions={calendarActions} />,
+      <Budgets />,
+      <Objectifs />,
+      <Stats />,
+    ],
+    [openEdit, calendarActions],
   )
 
   return (
@@ -96,6 +135,30 @@ function MainApp() {
           <Plus size={28} strokeWidth={2} />
         </button>
       </div>
+      <Sheet
+        open={chargesOpen}
+        title={
+          charges.route.name === 'list'
+            ? 'Charges récurrentes'
+            : charges.route.id
+              ? 'Modifier la charge'
+              : 'Nouvelle charge'
+        }
+        onClose={closeCharges}
+        onBack={charges.depth > 1 ? charges.back : undefined}
+      >
+        <div
+          key={charges.route.name + ('id' in charges.route ? charges.route.id : '')}
+          className={`sheet-page${charges.wentBack ? ' is-back' : ''}`}
+        >
+          {charges.route.name === 'list' ? (
+            <ChargesList navigate={charges.push} />
+          ) : (
+            // Ouverte directement depuis le calendrier : « terminé » ferme la feuille
+            <ChargeEdit id={charges.route.id} done={charges.depth > 1 ? charges.back : closeCharges} />
+          )}
+        </div>
+      </Sheet>
       <Sheet
         open={saisieOpen}
         label={saisieTarget ? 'Modifier' : 'Nouvelle saisie'}
