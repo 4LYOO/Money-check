@@ -77,6 +77,25 @@
 
   --backdrop: rgba(10, 14, 30, 0.28);
 
+  /* Graphiques : palette catégorielle validée (daltonisme), ordre fixe */
+  --viz-1: #257de0; /* bleu : dépenses, besoins */
+  --viz-2: #f47230; /* orange : envies */
+  --viz-3: #00b894; /* turquoise : revenus */
+  --viz-4: #f2a600;
+  --viz-5: #ee7fac;
+  --viz-6: #008a17;
+  --viz-7: #6a4ce2;
+  --viz-8: #ec4647;
+  --viz-muted: #a3abbd;
+  --viz-grid: rgba(13, 19, 36, 0.08);
+  /* Rampe séquentielle bleue (carte de chaleur), du presque nul au plus fort */
+  --heat-1: #cce3fd;
+  --heat-2: #9dc8f7;
+  --heat-3: #6aabf1;
+  --heat-4: #338ced;
+  --heat-5: #2370cd;
+  --heat-6: #1757ac;
+
   /* Mouvement : courbe proche des ressorts iOS (pour les transitions CSS) */
   --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -122,6 +141,23 @@
     0 1px 2px rgba(0, 0, 0, 0.4);
 
   --backdrop: rgba(0, 0, 0, 0.45);
+
+  --viz-1: #338ced;
+  --viz-2: #e76624;
+  --viz-3: #00a888;
+  --viz-4: #d28e05;
+  --viz-5: #e24d8b;
+  --viz-6: #0aac23;
+  --viz-7: #9887ef;
+  --viz-8: #eb6263;
+  --viz-muted: #5d667c;
+  --viz-grid: rgba(255, 255, 255, 0.08);
+  --heat-1: #0e3d7e;
+  --heat-2: #0f4a96;
+  --heat-3: #1757ac;
+  --heat-4: #2370cd;
+  --heat-5: #338ced;
+  --heat-6: #6aabf1;
 }
 
 /* Transparence réduite : verre nettement plus opaque */
