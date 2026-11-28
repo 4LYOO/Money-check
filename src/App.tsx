@@ -92,6 +92,12 @@ function MainApp() {
     setTimeout(() => setStack([{ name: 'root' }]), 500)
   }, [])
   const closeSaisie = useCallback(() => setSaisieOpen(false), [])
+  /** Ouvre directement la page d'export de sauvegarde dans les Réglages. */
+  const openBackup = useCallback(() => {
+    setWentBack(false)
+    setStack([{ name: 'root' }, { name: 'export' }])
+    setSettingsOpen(true)
+  }, [])
   const openNew = useCallback(() => {
     setSaisieTarget(null)
     setSaisieMode('expense')
@@ -145,13 +151,13 @@ function MainApp() {
   const closeGoal = useCallback(() => setGoalOpen(false), [])
   const pages = useMemo(
     () => [
-      <Accueil onOpen={openEdit} actions={calendarActions} />,
+      <Accueil onOpen={openEdit} actions={calendarActions} onBackup={openBackup} />,
       <Calendrier actions={calendarActions} />,
       <Budgets actions={calendarActions} />,
       <Objectifs actions={goalActions} />,
       <Stats />,
     ],
-    [openEdit, calendarActions, goalActions],
+    [openEdit, calendarActions, goalActions, openBackup],
   )
 
   return (

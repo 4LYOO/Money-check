@@ -8,6 +8,8 @@ export type SettingsRoute =
   | { name: 'categorie'; id: string | null } // null = nouvelle catégorie
   | { name: 'alerte' }
   | { name: 'revenus' }
+  | { name: 'export' }
+  | { name: 'restore' }
   | { name: 'revenu'; id: string | null } // null = nouveau revenu
 
 export const ROUTE_TITLES: Record<SettingsRoute['name'], string> = {
@@ -19,6 +21,8 @@ export const ROUTE_TITLES: Record<SettingsRoute['name'], string> = {
   categorie: 'Catégorie',
   alerte: "Seuil d'alerte",
   revenus: 'Revenus',
+  export: 'Sauvegarde',
+  restore: 'Restaurer',
   revenu: 'Revenu',
 }
 

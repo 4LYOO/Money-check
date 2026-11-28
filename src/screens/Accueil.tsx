@@ -8,7 +8,8 @@
  * 6. 5 dernières dépenses
  */
 import { useMemo, useState } from 'react'
-import { ChevronDown, Receipt } from 'lucide-react'
+import { Archive, ChevronDown, Receipt } from 'lucide-react'
+import { snoozeBackupReminder } from '../data/backup'
 import { PageHeader } from '../components/ui/PageHeader'
 import { EmptyState } from '../components/ui/EmptyState'
 import { ExpenseRow } from '../components/ExpenseRow'
@@ -17,6 +18,7 @@ import { Gauge } from '../components/Gauge'
 import { colorValue } from '../data/colors'
 import {
   useAccountAlerts,
+  useBackupReminder,
   useAccounts,
   useBudgets,
   useCategoryTree,
@@ -37,15 +39,17 @@ import type { CalendarActions } from './Calendrier'
 interface Props {
   onOpen: (t: NonNullable<SaisieTarget>) => void
   actions: CalendarActions
+  onBackup: () => void
 }
 
-export function Accueil({ onOpen, actions }: Props) {
+export function Accueil({ onOpen, actions, onBackup }: Props) {
   const data = useMonthSummary()
   const recent = useRecentExpenses(5)
   const tree = useCategoryTree()
   const accounts = useAccounts()
   const alerts = useAccountAlerts()
   const budgets = useBudgets()
+  const reminder = useBackupReminder()
 
   return (
     <>
@@ -59,6 +63,30 @@ export function Accueil({ onOpen, actions }: Props) {
       {data && tree && accounts && <NextCharges today={data.today} tree={tree} accounts={accounts} actions={actions} />}
 
       {data && tree && budgets && <TopCategories spent={data.spent} budgets={budgets} tree={tree} />}
+
+      {reminder?.show && (
+        <div className="glass card reminder-card" role="status">
+          <span className="row-icon" style={{ background: '#22b3a0' }}>
+            <Archive size={17} strokeWidth={2} />
+          </span>
+          <span className="row-label">
+            Pensez à sauvegarder
+            <span className="row-sub">
+              {reminder.lastBackupAt
+                ? `Dernière sauvegarde il y a ${Math.floor((Date.now() - new Date(reminder.lastBackupAt).getTime()) / 86400000)} jours`
+                : 'Aucune sauvegarde pour l’instant'}
+            </span>
+          </span>
+          <span className="reminder-actions">
+            <button className="text-button is-secondary" onClick={() => void snoozeBackupReminder()}>
+              Plus tard
+            </button>
+            <button className="text-button" onClick={onBackup}>
+              Sauvegarder
+            </button>
+          </span>
+        </div>
+      )}
 
       {recent &&
         tree &&

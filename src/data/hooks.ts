@@ -9,6 +9,7 @@ import { merchantsFromExpenses } from './expenses'
 import { accountAlerts } from '../domain/alerts'
 import { monthBounds, monthSummary, spentByCategory } from '../domain/month'
 import { goalProgress } from '../domain/goals'
+import { BACKUP_KEYS, needsBackupReminder } from './backup'
 import { todayIso } from '../lib/dates'
 import type { Category } from './types'
 
@@ -148,5 +149,22 @@ export function useGoals() {
       .filter((g) => g.deletedAt === null)
       .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
       .map((g) => ({ goal: g, progress: goalProgress(g, expenses, today), contributions: expenses.filter((e) => e.goalId === g.id && e.deletedAt === null).sort((a, b) => b.date.localeCompare(a.date)) }))
+  })
+}
+
+/** Rappel discret : aucune sauvegarde depuis 30 jours (ou depuis le premier lancement). */
+export function useBackupReminder() {
+  return useLiveQuery(async () => {
+    const [last, snooze, persons] = await Promise.all([
+      db.device.get(BACKUP_KEYS.LAST_BACKUP_KEY),
+      db.device.get(BACKUP_KEYS.SNOOZE_KEY),
+      db.persons.toArray(),
+    ])
+    const firstUseAt = persons.map((p) => p.createdAt).sort()[0] ?? null
+    const lastBackupAt = (last?.value as string | undefined) ?? null
+    return {
+      show: needsBackupReminder({ lastBackupAt, firstUseAt, snoozedUntil: (snooze?.value as string | undefined) ?? null, now: new Date() }),
+      lastBackupAt,
+    }
   })
 }
