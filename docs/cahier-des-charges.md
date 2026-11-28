@@ -114,7 +114,8 @@ Chaque catégorie a une icône (jeu d'icônes, pas d'émoji) et une couleur d'ac
 ## 6. Navigation et écrans
 
 ### 6.1 Structure
-- **Barre d'onglets en bas**, en verre flottant, avec 6 onglets : Accueil · Saisie · Calendrier · Budgets · Objectifs · Stats.
+- **Barre d'onglets en bas**, en verre flottant, avec 5 onglets : Accueil · Calendrier · Budgets · Objectifs · Stats.
+- **Bouton « + » de saisie** : bouton rond en verre à droite de la barre d'onglets, accessible depuis tous les onglets ; il ouvre la saisie en feuille modale.
 - **Réglages** : une icône dans le coin en haut à droite, accessible depuis tous les onglets (ouverture en feuille modale).
 
 ### 6.2 Gestes de navigation
@@ -134,7 +135,7 @@ De haut en bas :
 6. **5 dernières dépenses**. Un toucher ouvre la dépense pour la modifier ou la supprimer.
 
 ### 6.4 Saisie
-Le parcours principal doit se faire en **3 gestes** :
+Ouverte par le bouton « + » (feuille modale). Le parcours principal doit se faire en **3 gestes** :
 1. Taper le montant (pavé numérique personnalisé, grand, affiché dès l'ouverture).
 2. Toucher la catégorie, puis la sous-catégorie si elle existe.
 3. Toucher **Besoin** ou **Envie** : la dépense est enregistrée avec une animation de confirmation discrète, et l'écran se remet à zéro.
@@ -279,7 +280,7 @@ Chaque étape doit être **fonctionnelle et testée sur iPhone** avant la suivan
 
 | # | Étape | Contenu |
 |---|---|---|
-| 0 | Fondations | Projet Vite + React + TS, PWA installable (manifest, service worker, icône), design system Liquid Glass (couleurs, verre, ombres, typo), barre d'onglets + glissement entre onglets + bouton Réglages |
+| 0 | Fondations | Projet Vite + React + TS, PWA installable (manifest, service worker, icône), design system Liquid Glass (couleurs, verre, ombres, typo), barre d'onglets (5 onglets) + bouton « + » de saisie + glissement entre onglets + bouton Réglages |
 | 1 | Données | Modèle complet (section 4) avec champs de synchro, Dexie, premier lancement (personnes, comptes), réglages des catégories |
 | 2 | Saisie | Saisie en 3 gestes, zone dépliable, autocomplétion du commerçant, revenus, modification/suppression |
 | 3 | Récurrences & calendrier | Charges récurrentes, génération automatique, calendrier, liste à venir, alerte compte juste |

@@ -182,15 +182,32 @@
   position: fixed;
   z-index: 20;
   left: calc(12px + var(--safe-left));
-  right: calc(12px + var(--safe-right));
+  /* place laissée au bouton « + » à droite */
+  right: calc(12px + var(--safe-right) + var(--tabbar-h) + 10px);
   bottom: var(--tabbar-bottom);
   height: var(--tabbar-h);
   border-radius: calc(var(--tabbar-h) / 2);
   padding: 0 var(--tabbar-pad, 5px);
   display: flex;
   touch-action: none;
-  max-width: 520px;
-  margin: 0 auto;
+}
+
+/* ---------- Bouton « + » de saisie, à droite de la barre ---------- */
+.add-button {
+  position: fixed;
+  z-index: 20;
+  right: calc(12px + var(--safe-right));
+  bottom: var(--tabbar-bottom);
+  width: var(--tabbar-h);
+  height: var(--tabbar-h);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  transition: transform 0.35s var(--ease-spring);
+}
+.add-button:active {
+  transform: scale(0.9);
 }
 
 .tabbar-bubble {

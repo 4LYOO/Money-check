@@ -1,6 +1,6 @@
-import { CalendarDays, ChartColumn, CirclePlus, House, Target, Wallet, type LucideIcon } from 'lucide-react'
+import { CalendarDays, ChartColumn, House, Target, Wallet, type LucideIcon } from 'lucide-react'
 
-export type TabId = 'accueil' | 'saisie' | 'calendrier' | 'budgets' | 'objectifs' | 'stats'
+export type TabId = 'accueil' | 'calendrier' | 'budgets' | 'objectifs' | 'stats'
 
 export interface TabDef {
   id: TabId
@@ -8,10 +8,12 @@ export interface TabDef {
   icon: LucideIcon
 }
 
-/** Les 6 onglets, dans l'ordre de la barre. */
+/**
+ * Les 5 onglets, dans l'ordre de la barre.
+ * La saisie n'est pas un onglet : elle s'ouvre avec le bouton « + » à droite de la barre.
+ */
 export const TABS: TabDef[] = [
   { id: 'accueil', label: 'Accueil', icon: House },
-  { id: 'saisie', label: 'Saisie', icon: CirclePlus },
   { id: 'calendrier', label: 'Calendrier', icon: CalendarDays },
   { id: 'budgets', label: 'Budgets', icon: Wallet },
   { id: 'objectifs', label: 'Objectifs', icon: Target },
