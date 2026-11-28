@@ -1,24 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <!-- Icône Money Check « Pot commun » : deux pièces qui se chevauchent sur fond sombre -->
+  <!-- Icône Money Check : pot commun (deux pièces) + jauge du budget autour de la pièce € -->
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1b1c21"/>
-      <stop offset="1" stop-color="#040406"/>
-    </linearGradient>
-    <linearGradient id="c1" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#c9d6ff"/>
-    </linearGradient>
-    <linearGradient id="c2" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7fb2ff"/>
-      <stop offset="1" stop-color="#2f6bff"/>
-    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1d22"/><stop offset="1" stop-color="#040406"/></linearGradient>
+    <radialGradient id="glow" cx="0.3" cy="0.2" r="0.9"><stop offset="0" stop-color="#fff" stop-opacity="0.07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="arc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2f8cff"/><stop offset="1" stop-color="#5ee3d0"/></linearGradient>
+    <linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d6ff"/></linearGradient>
+    <linearGradient id="c2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb2ff"/><stop offset="1" stop-color="#2f6bff"/></linearGradient>
   </defs>
-  <rect width="1024" height="1024" fill="url(#bg)"/>
-  <!-- deux pièces qui se chevauchent : le pot commun du couple -->
-  <circle cx="420" cy="540" r="230" fill="url(#c2)"/>
-  <circle cx="604" cy="484" r="230" fill="url(#c1)"/>
-  <circle cx="604" cy="484" r="230" fill="none" stroke="#050507" stroke-width="28"/>
-  <!-- euro gravé dans la pièce claire -->
-  <path d="M698.9 400.8 A112 112 0 1 0 698.9 567.2" fill="none" stroke="#0b0c10" stroke-width="36" stroke-linecap="round"/><path d="M465.0 461.6 H637.4 M465.0 506.4 H628.5" fill="none" stroke="#0b0c10" stroke-width="29.5" stroke-linecap="round"/>
+  <rect width="1024" height="1024" fill="url(#bg)"/><rect width="1024" height="1024" fill="url(#glow)"/>
+  <circle cx="392" cy="566" r="196" fill="url(#c2)"/>
+  <circle cx="610" cy="470" r="262" fill="#050507"/>
+  <circle cx="610" cy="470" r="226" fill="none" stroke="#fff" stroke-opacity="0.1" stroke-width="44"/><circle cx="610" cy="470" r="226" fill="none" stroke="url(#arc)" stroke-width="44" stroke-linecap="round" stroke-dasharray="1022 1420" transform="rotate(-90 610 470)"/>
+  <circle cx="610" cy="470" r="176" fill="url(#c1)"/>
+  <path d="M705.6 392.7 A104 104 0 1 0 705.6 547.3" fill="none" stroke="#0b0c10" stroke-width="32" stroke-linecap="round"/><path d="M488.3 449.2 H648.5 M488.3 490.8 H640.2" fill="none" stroke="#0b0c10" stroke-width="26.2" stroke-linecap="round"/>
 </svg>
