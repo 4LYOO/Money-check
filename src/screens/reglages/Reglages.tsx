@@ -3,7 +3,7 @@
  * Les sections Revenus récurrents, Synchro, Import CSV et Sauvegarde arriveront avec leurs étapes.
  */
 import { useEffect, useState } from 'react'
-import { Archive, ArchiveRestore, Banknote, Bell, HardDrive, Info, Landmark, Moon, ShieldCheck, Smartphone, Sun, SunMoon, Tags, Users } from 'lucide-react'
+import { Archive, ArchiveRestore, Banknote, RefreshCw, Bell, HardDrive, Info, Landmark, Moon, ShieldCheck, Smartphone, Sun, SunMoon, Tags, Users } from 'lucide-react'
 import { Segmented } from '../../components/ui/Segmented'
 import { Group, money, NavRow } from '../../components/ui/Form'
 import { useAccounts, useCategoryTree, useCurrentPersonId, useIncomes, usePersons, useSettings } from '../../data/hooks'
@@ -16,6 +16,7 @@ import { CompteEdit } from './CompteEdit'
 import { Categories } from './Categories'
 import { CategorieEdit } from './CategorieEdit'
 import { Alerte } from './Alerte'
+import { Synchro, syncLabel, useSyncState } from './Synchro'
 import { ExportBackup, lastBackupLabel, RestoreBackup, useLastBackup } from './Sauvegarde'
 import { Revenus } from './Revenus'
 import { IncomeForm } from '../saisie/IncomeForm'
@@ -54,6 +55,9 @@ export function SettingsRouter({ route, navigate, back, isBack, theme, onThemeCh
       break
     case 'alerte':
       page = <Alerte done={back} />
+      break
+    case 'synchro':
+      page = <Synchro />
       break
     case 'export':
       page = <ExportBackup />
@@ -99,6 +103,7 @@ function ReglagesRoot({
   const settings = useSettings()
   const incomes = useIncomes()
   const lastBackup = useLastBackup()
+  const sync = useSyncState()
   const me = persons?.find((p) => p.id === meId)
   const partner = persons?.find((p) => p.id !== meId)
 
@@ -147,6 +152,16 @@ function ReglagesRoot({
           label="Seuil d'alerte"
           value={settings ? money(settings.alertThresholdCents) : ''}
           onClick={() => navigate({ name: 'alerte' })}
+        />
+      </Group>
+
+      <Group title="Entre nos deux iPhone">
+        <NavRow
+          icon={RefreshCw}
+          iconColor={sync?.status && !sync.status.ok ? 'var(--warning)' : 'var(--accent-fill)'}
+          label="Synchro chiffrée"
+          value={syncLabel(sync)}
+          onClick={() => navigate({ name: 'synchro' })}
         />
       </Group>
 

@@ -23,6 +23,7 @@ import { ROUTE_TITLES, type SettingsRoute } from './screens/reglages/routes'
 import { Onboarding } from './screens/onboarding/Onboarding'
 import { useCategory, useCurrentPersonId, useGoals } from './data/hooks'
 import { generateDueExpenses } from './data/recurring'
+import { startAutoSync } from './sync/engine'
 import { useSheetStack } from './lib/useSheetStack'
 import { ChargesList } from './screens/charges/ChargesList'
 import { ChargeEdit } from './screens/charges/ChargeEdit'
@@ -68,7 +69,12 @@ function MainApp() {
     run()
     const onVisible = () => document.visibilityState === 'visible' && run()
     document.addEventListener('visibilitychange', onVisible)
-    return () => document.removeEventListener('visibilitychange', onVisible)
+    // Synchro chiffrée : ouverture, après chaque saisie, retour au premier plan
+    const stopSync = startAutoSync()
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible)
+      stopSync()
+    }
   }, [])
   const [theme, setTheme] = useTheme()
   // Position continue des pages (ex. 2.35 pendant un glissement), partagée avec la barre.

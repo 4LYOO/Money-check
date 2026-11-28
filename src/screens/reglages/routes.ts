@@ -9,6 +9,7 @@ export type SettingsRoute =
   | { name: 'alerte' }
   | { name: 'revenus' }
   | { name: 'export' }
+  | { name: 'synchro' }
   | { name: 'restore' }
   | { name: 'revenu'; id: string | null } // null = nouveau revenu
 
@@ -22,6 +23,7 @@ export const ROUTE_TITLES: Record<SettingsRoute['name'], string> = {
   alerte: "Seuil d'alerte",
   revenus: 'Revenus',
   export: 'Sauvegarde',
+  synchro: 'Synchro',
   restore: 'Restaurer',
   revenu: 'Revenu',
 }

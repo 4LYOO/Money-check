@@ -8,13 +8,23 @@ const base = process.env.BASE_PATH ?? '/'
 
 // Politique de sécurité du contenu, ajoutée uniquement au build (le mode dev de Vite
 // a besoin de scripts en ligne). Rien ne peut être chargé depuis un domaine externe.
+// Relais de synchro autorisé : l'origine de VITE_RELAY_URL si définie, sinon tout *.workers.dev.
+const relayOrigins = (() => {
+  const url = process.env.VITE_RELAY_URL
+  try {
+    return url ? new URL(url).origin : 'https://*.workers.dev'
+  } catch {
+    return 'https://*.workers.dev'
+  }
+})()
+
 const csp = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self' ${relayOrigins}`,
   "worker-src 'self'",
   "manifest-src 'self'",
   "object-src 'none'",

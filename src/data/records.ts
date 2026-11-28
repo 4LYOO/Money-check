@@ -11,10 +11,22 @@ export type Patch<T extends SyncFields> = Partial<Omit<T, keyof SyncFields>>
 
 export const nowIso = () => new Date().toISOString()
 
+/* Avis de modification locale : la synchro s'en sert pour envoyer les changements. */
+type ChangeListener = () => void
+const listeners = new Set<ChangeListener>()
+export function onLocalChange(l: ChangeListener) {
+  listeners.add(l)
+  return () => {
+    listeners.delete(l)
+  }
+}
+const notify = () => queueMicrotask(() => listeners.forEach((l) => l()))
+
 /** Prépare un enregistrement complet (sans l'écrire). */
 export async function stamp<T extends SyncFields>(data: NewRecord<T>): Promise<T> {
   const now = nowIso()
   const { id, ...rest } = data
+  notify()
   return {
     ...rest,
     id: id ?? crypto.randomUUID(),
@@ -35,6 +47,7 @@ export async function updateRecord<T extends SyncFields>(table: Table<T, string>
   const deviceId = await getDeviceId()
   // Cast : Dexie type finement les chemins de mise à jour, inutile ici.
   await table.update(id, { ...patch, updatedAt: nowIso(), deviceId } as never)
+  notify()
 }
 
 /** Suppression logique : l'enregistrement reste, marqué `deletedAt` (indispensable à la synchro). */
@@ -42,6 +55,7 @@ export async function softDelete<T extends SyncFields>(table: Table<T, string>, 
   const deviceId = await getDeviceId()
   const now = nowIso()
   await table.update(id, { deletedAt: now, updatedAt: now, deviceId } as never)
+  notify()
 }
 
 export const isAlive = <T extends SyncFields>(r: T) => r.deletedAt === null
