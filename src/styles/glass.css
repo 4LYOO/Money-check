@@ -1,0 +1,81 @@
+/* =========================================================================
+   Matière « verre » : flou + saturation, dégradé de réfraction,
+   liseré lumineux en haut, ombres en couches.
+   Niveaux de profondeur : fond → .glass (cartes) → .glass-float (barre, feuilles)
+   ========================================================================= */
+
+.glass,
+.glass-float {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(var(--glass-veil), var(--glass-veil)),
+    linear-gradient(170deg, var(--glass-bg-top), var(--glass-bg-bottom));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow:
+    var(--shadow-card),
+    inset 0 0 0 0.5px var(--glass-edge);
+}
+
+.glass-float {
+  --glass-blur: 28px;
+  background:
+    linear-gradient(var(--glass-veil), var(--glass-veil)),
+    linear-gradient(170deg, var(--glass-strong-top), var(--glass-strong-bottom));
+  box-shadow:
+    var(--shadow-float),
+    inset 0 0 0 0.5px var(--glass-edge);
+}
+
+/* Liseré lumineux : fin bord dégradé, plus intense en haut (reflet) */
+.glass::before,
+.glass-float::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    180deg,
+    var(--glass-rim) 0%,
+    var(--glass-rim-low) 28%,
+    transparent 55%,
+    var(--glass-rim-low) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Réfraction suggérée : une lueur diagonale très légère */
+.glass::after,
+.glass-float::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 80% at 10% 0%, rgba(255, 255, 255, 0.18), transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Carte standard */
+.card {
+  border-radius: var(--r-lg);
+  padding: 18px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-float {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
