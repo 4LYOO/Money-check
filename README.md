@@ -18,7 +18,8 @@ Le cahier des charges complet est dans [`docs/cahier-des-charges.md`](docs/cahie
 | 6 | Objectifs : progression, versements, rythme nécessaire ou date estimée | Fait |
 | 7 | Stats : 10 graphiques interactifs, filtre de période, vue tableau | Fait |
 | 8 | Sauvegarde : export chiffré (mot de passe), restauration par fusion, rappel après 30 jours | Fait |
-| 9 – 11 | Synchro, import CSV, finitions | À faire |
+| 9 | Synchro chiffrée : relais Cloudflare, appairage QR code, phrase de récupération, journal + conflits | Fait |
+| 10 – 11 | Import CSV, finitions | À faire |
 
 ## Développement
 
@@ -40,6 +41,8 @@ src/
   components/ui/          composants visuels (feuille modale, formulaires, contrôle segmenté...)
   data/                   stockage local : modèle, base Dexie, lectures et écritures
   domain/                 calculs purs : échéancier, alertes (testés sans base)
+  sync/                   synchro chiffrée : clé du couple, phrase, moteur (journal, fusion)
+worker/                   relais Cloudflare Worker (voir worker/README.md)
   screens/                un fichier par écran (onboarding/, reglages/ : sous-pages)
   lib/                    outils (animations à ressort, thème, PWA, formats)
   styles/                 design system : jetons, verre, mise en page
@@ -47,6 +50,10 @@ src/
 
 Règles : montants en centimes (entiers), dates ISO 8601, aucune ressource externe
 (pas de CDN, pas d'analytics), interface 100 % en français, aucun émoji.
+
+## Synchro entre les deux iPhone
+
+Voir [`worker/README.md`](worker/README.md) : installation du relais (gratuit) puis appairage.
 
 ## Installer sur iPhone
 

@@ -1,0 +1,14 @@
+# Relais de synchro Money Check — voir worker/README.md pour le déploiement.
+name = "money-check-relais"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+# Adresse de l'appli (GitHub Pages), seule origine autorisée à appeler le relais.
+[vars]
+ALLOWED_ORIGIN = "https://4lyoo.github.io"
+
+# Espace de stockage KV : remplacer l'identifiant par celui affiché par
+#   npx wrangler kv namespace create RELAY
+[[kv_namespaces]]
+binding = "RELAY"
+id = "A_REMPLACER"

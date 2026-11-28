@@ -10,6 +10,7 @@ import { Group } from '../../components/ui/Form'
 import { backupFileName, BACKUP_KEYS, createBackup, markBackupDone, MIN_PASSPHRASE, restoreBackup } from '../../data/backup'
 import { db } from '../../data/db'
 import type { MergeStats } from '../../data/merge'
+import { requestFullPush, syncNow } from '../../sync/engine'
 
 const dateFmt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 
@@ -154,6 +155,8 @@ export function RestoreBackup({ onRestored }: { onRestored?: (stats: MergeStats)
     setError(null)
     try {
       const r = await restoreBackup(text, pass)
+      await requestFullPush()
+      void syncNow()
       setResult(r)
       onRestored?.(r)
     } catch (e) {

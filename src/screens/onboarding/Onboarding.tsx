@@ -10,6 +10,7 @@ import { DEFAULT_ACCOUNTS } from '../../data/defaults'
 import { completeOnboarding } from '../../data/setup'
 import { requestPersistentStorage } from '../../lib/pwa'
 import { RestoreBackup } from '../reglages/Sauvegarde'
+import { JoinSpace } from '../reglages/Synchro'
 import { usePersons } from '../../data/hooks'
 import { setCurrentPersonId } from '../../data/device'
 
@@ -25,13 +26,16 @@ interface DraftAccount {
 const STEPS = 4
 
 export function Onboarding() {
-  const [restoring, setRestoring] = useState(false)
-  if (restoring) return <RestoreOnboarding onCancel={() => setRestoring(false)} />
-  return <NewOnboarding onRestore={() => setRestoring(true)} />
+  const [mode, setMode] = useState<'new' | 'restore' | 'join'>('new')
+  if (mode !== 'new') return <RestoreOnboarding via={mode} onCancel={() => setMode('new')} />
+  return <NewOnboarding onRestore={() => setMode('restore')} onJoin={() => setMode('join')} />
 }
 
-/** Nouveau téléphone, données existantes : restaurer une sauvegarde puis choisir qui utilise ce téléphone. */
-function RestoreOnboarding({ onCancel }: { onCancel: () => void }) {
+/**
+ * Nouveau téléphone, données existantes : rejoindre l'espace du couple (synchro) ou restaurer
+ * une sauvegarde, puis choisir qui utilise ce téléphone.
+ */
+function RestoreOnboarding({ via, onCancel }: { via: 'restore' | 'join'; onCancel: () => void }) {
   const [restored, setRestored] = useState(false)
   const persons = usePersons()
   const [me, setMe] = useState<string | null>(null)
@@ -47,17 +51,29 @@ function RestoreOnboarding({ onCancel }: { onCancel: () => void }) {
       <div key={restored ? 'who' : 'file'} className="onboarding-body">
         {!restored ? (
           <>
-            <header className="onboarding-title">
-              <h1>Restaurer une sauvegarde</h1>
-              <p>Choisissez le fichier de sauvegarde et saisissez son mot de passe.</p>
-            </header>
-            <RestoreBackup onRestored={() => setRestored(true)} />
+            {via === 'join' ? (
+              <>
+                <header className="onboarding-title">
+                  <h1>Rejoindre mon couple</h1>
+                  <p>Scannez le QR code affiché sur l'autre iPhone (Réglages › Synchro), ou saisissez la phrase de récupération.</p>
+                </header>
+                <JoinSpace withLocalData={false} onJoined={() => setRestored(true)} />
+              </>
+            ) : (
+              <>
+                <header className="onboarding-title">
+                  <h1>Restaurer une sauvegarde</h1>
+                  <p>Choisissez le fichier de sauvegarde et saisissez son mot de passe.</p>
+                </header>
+                <RestoreBackup onRestored={() => setRestored(true)} />
+              </>
+            )}
           </>
         ) : persons && persons.length > 0 ? (
           <>
             <header className="onboarding-title">
               <h1>Qui utilise ce téléphone ?</h1>
-              <p>Vos données sont restaurées. Les dépenses saisies ici lui seront attribuées.</p>
+              <p>Vos données sont là. Les dépenses saisies ici lui seront attribuées.</p>
             </header>
             <div className="choice-list" role="radiogroup">
               {persons.map((p) => (
@@ -95,7 +111,7 @@ function RestoreOnboarding({ onCancel }: { onCancel: () => void }) {
   )
 }
 
-function NewOnboarding({ onRestore }: { onRestore: () => void }) {
+function NewOnboarding({ onRestore, onJoin }: { onRestore: () => void; onJoin: () => void }) {
   const [step, setStep] = useState(0)
   const [dir, setDir] = useState<'fwd' | 'back'>('fwd')
   const [names, setNames] = useState<[string, string]>(['', ''])
@@ -194,6 +210,9 @@ function NewOnboarding({ onRestore }: { onRestore: () => void }) {
             <div className="onboarding-actions">
               <button className="btn btn-primary btn-block" onClick={() => go(1)}>
                 Commencer
+              </button>
+              <button className="btn btn-secondary btn-block" onClick={onJoin}>
+                Rejoindre mon couple
               </button>
               <button className="btn btn-secondary btn-block" onClick={onRestore}>
                 Restaurer une sauvegarde
