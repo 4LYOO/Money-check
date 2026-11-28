@@ -21,12 +21,13 @@ import { Stats } from './screens/Stats'
 import { SettingsRouter } from './screens/reglages/Reglages'
 import { ROUTE_TITLES, type SettingsRoute } from './screens/reglages/routes'
 import { Onboarding } from './screens/onboarding/Onboarding'
-import { useCurrentPersonId } from './data/hooks'
+import { useCategory, useCurrentPersonId } from './data/hooks'
 import { generateDueExpenses } from './data/recurring'
 import { useSheetStack } from './lib/useSheetStack'
 import { ChargesList } from './screens/charges/ChargesList'
 import { ChargeEdit } from './screens/charges/ChargeEdit'
 import type { ChargesRoute } from './screens/charges/routes'
+import { CategoryDetail } from './screens/budgets/CategoryDetail'
 
 
 export function App() {
@@ -51,7 +52,10 @@ function MainApp() {
   const [saisieTarget, setSaisieTarget] = useState<SaisieTarget>(null)
   const [chargesOpen, setChargesOpen] = useState(false)
   const charges = useSheetStack<ChargesRoute>({ name: 'list' })
-  const sheetOpen = settingsOpen || saisieOpen || chargesOpen
+  // Détail d'une catégorie (onglet Budgets)
+  const [categorySheet, setCategorySheet] = useState<{ id: string; month: string } | null>(null)
+  const [categoryOpen, setCategoryOpen] = useState(false)
+  const sheetOpen = settingsOpen || saisieOpen || chargesOpen || categoryOpen
 
   // Prélèvements arrivés à échéance : générés à l'ouverture et à chaque retour au premier plan
   useEffect(() => {
@@ -108,6 +112,10 @@ function MainApp() {
         resetCharges([{ name: 'list' }, { name: 'edit', id }])
         setChargesOpen(true)
       },
+      openCategory: (id: string, month: string) => {
+        setCategorySheet({ id, month })
+        setCategoryOpen(true)
+      },
     }),
     [openEdit, resetCharges],
   )
@@ -115,7 +123,7 @@ function MainApp() {
     () => [
       <Accueil onOpen={openEdit} actions={calendarActions} />,
       <Calendrier actions={calendarActions} />,
-      <Budgets />,
+      <Budgets actions={calendarActions} />,
       <Objectifs />,
       <Stats />,
     ],
@@ -135,6 +143,22 @@ function MainApp() {
           <Plus size={28} strokeWidth={2} />
         </button>
       </div>
+      <Sheet
+        open={categoryOpen}
+        title={<CategoryTitle id={categorySheet?.id} />}
+        label="Catégorie"
+        onClose={() => setCategoryOpen(false)}
+      >
+        {categorySheet && (
+          <div className="sheet-page">
+            <CategoryDetail
+              categoryId={categorySheet.id}
+              month={categorySheet.month}
+              openExpense={calendarActions.openExpense}
+            />
+          </div>
+        )}
+      </Sheet>
       <Sheet
         open={chargesOpen}
         title={
@@ -198,4 +222,10 @@ function MainApp() {
       </Sheet>
     </>
   )
+}
+
+/** Titre de la feuille d'une catégorie (nom lu en base). */
+function CategoryTitle({ id }: { id?: string }) {
+  const cat = useCategory(id)
+  return <h2>{cat?.name ?? ''}</h2>
 }

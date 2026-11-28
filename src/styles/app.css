@@ -1792,3 +1792,72 @@
 .gauge-depasse .gauge-foot {
   color: var(--danger);
 }
+
+/* =========================================================================
+   Budgets
+   ========================================================================= */
+.month-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -4px 0;
+}
+.month-switch strong {
+  font-size: var(--fs-headline);
+  text-transform: capitalize;
+}
+.month-switch .icon-button {
+  background: transparent;
+  color: var(--accent);
+}
+.month-switch .icon-button:disabled {
+  opacity: 0.25;
+}
+.budget-total,
+.fixed-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 12px;
+}
+.budget-total div,
+.fixed-totals div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.budget-total strong {
+  font-size: 26px;
+  font-weight: 700;
+}
+.fixed-totals strong {
+  font-size: 18px;
+  font-weight: 700;
+}
+.is-warning {
+  color: var(--warning);
+}
+.is-danger {
+  color: var(--danger);
+}
+.is-muted {
+  color: var(--text-3);
+}
+.row-sub-inline {
+  font-size: 12px;
+  color: var(--text-3);
+}
+.fixed-totals {
+  margin-bottom: 2px;
+}
+.sub-split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sub-split .sub-chip {
+  cursor: default;
+}
+.sub-split strong {
+  font-weight: 700;
+}
