@@ -2,7 +2,8 @@ import { Receipt } from 'lucide-react'
 import { PageHeader } from '../components/ui/PageHeader'
 import { EmptyState } from '../components/ui/EmptyState'
 import { ExpenseRow } from '../components/ExpenseRow'
-import { useAccounts, useCategoryTree, useRecentExpenses } from '../data/hooks'
+import { useAccountAlerts, useAccounts, useCategoryTree, useRecentExpenses } from '../data/hooks'
+import { AlertCard } from '../components/AlertCard'
 import { dayLabel } from '../lib/format'
 import type { SaisieTarget } from './Saisie'
 
@@ -17,6 +18,7 @@ export function Accueil({ onOpen }: { onOpen: (t: NonNullable<SaisieTarget>) => 
   const recent = useRecentExpenses(5)
   const tree = useCategoryTree()
   const accounts = useAccounts()
+  const alerts = useAccountAlerts()
 
   return (
     <>
@@ -34,6 +36,9 @@ export function Accueil({ onOpen }: { onOpen: (t: NonNullable<SaisieTarget>) => 
           <strong className="num">— €</strong>
         </div>
       </section>
+
+      {/* Alerte, uniquement si nécessaire */}
+      {alerts?.map((a) => <AlertCard key={a.accountId} alert={a} />)}
 
       {recent && tree && accounts && (
         recent.length === 0 ? (

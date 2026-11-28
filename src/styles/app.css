@@ -1264,20 +1264,16 @@
   text-align: right;
 }
 
+.account-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
 .account-chips {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-  flex: 1;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-  justify-content: flex-start;
-  direction: rtl; /* aligne à droite tout en défilant */
 }
-.account-chips > * {
-  direction: ltr;
-}
-.account-chips::-webkit-scrollbar,
 .sub-chips::-webkit-scrollbar {
   display: none;
 }
@@ -1462,4 +1458,170 @@
 }
 .row-label {
   min-width: 0;
+}
+
+/* =========================================================================
+   Calendrier
+   ========================================================================= */
+.alert-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background:
+    linear-gradient(color-mix(in srgb, var(--warning) 12%, transparent), color-mix(in srgb, var(--warning) 6%, transparent)),
+    linear-gradient(170deg, var(--glass-bg-top), var(--glass-bg-bottom));
+}
+.alert-card strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+.alert-card p {
+  font-size: var(--fs-footnote);
+  color: var(--text-2);
+}
+.alert-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 16%, transparent);
+}
+
+.month {
+  padding: 10px 10px 12px;
+  touch-action: pan-y;
+}
+.month-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.month-head strong {
+  font-size: var(--fs-headline);
+  text-transform: capitalize;
+}
+.month-head .icon-button {
+  background: transparent;
+  color: var(--accent);
+}
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 2px;
+}
+.month-weekday {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  padding: 4px 0;
+}
+.month-day {
+  height: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 14px;
+  font-size: 16px;
+  transition:
+    background 0.2s,
+    transform 0.25s var(--ease-spring);
+}
+.month-day:active {
+  transform: scale(0.9);
+}
+.month-day.is-past {
+  color: var(--text-2);
+}
+.month-day.is-today .num {
+  color: var(--accent);
+  font-weight: 700;
+}
+.month-day.is-selected {
+  background: var(--accent-fill);
+  color: #fff;
+  box-shadow: 0 8px 18px -10px var(--accent-fill);
+}
+.month-day.is-selected .num {
+  color: #fff;
+  font-weight: 700;
+}
+.month-dots {
+  display: flex;
+  gap: 3px;
+  height: 5px;
+}
+.dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+.dot-charge {
+  background: var(--warning);
+}
+.dot-revenu {
+  background: var(--positive);
+}
+.month-day.is-selected .dot {
+  background: #fff;
+}
+.month-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.month-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.event-amount {
+  font-weight: 600;
+}
+.event-amount.is-income,
+.num.is-income {
+  color: var(--positive);
+}
+
+.upcoming-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.upcoming-totals div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.upcoming-totals span {
+  font-size: var(--fs-footnote);
+  color: var(--text-2);
+}
+.upcoming-totals strong {
+  font-size: 20px;
+}
+
+.manage-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  padding: 14px 16px;
+}
+
+.expense-amount .row-sub {
+  font-weight: 400;
 }
