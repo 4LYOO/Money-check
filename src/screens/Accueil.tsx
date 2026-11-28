@@ -1,13 +1,22 @@
-import { Sparkles } from 'lucide-react'
+import { Receipt } from 'lucide-react'
 import { PageHeader } from '../components/ui/PageHeader'
 import { EmptyState } from '../components/ui/EmptyState'
+import { ExpenseRow } from '../components/ExpenseRow'
+import { useAccounts, useCategoryTree, useRecentExpenses } from '../data/hooks'
 import { dayLabel } from '../lib/format'
+import type { SaisieTarget } from './Saisie'
 
-/** Accueil — contenu réel à l'étape 4 (reste à vivre, prélèvements, jauges...). */
-export function Accueil() {
+/**
+ * Accueil. Étape 2 : les 5 dernières dépenses (toucher pour modifier ou supprimer).
+ * Le reste à vivre, les prélèvements et les jauges arrivent à l'étape 4.
+ */
+export function Accueil({ onOpen }: { onOpen: (t: NonNullable<SaisieTarget>) => void }) {
   const now = new Date()
   const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate()
   const monthProgress = (now.getDate() - 0.5) / daysInMonth
+  const recent = useRecentExpenses(5)
+  const tree = useCategoryTree()
+  const accounts = useAccounts()
 
   return (
     <>
@@ -26,11 +35,30 @@ export function Accueil() {
         </div>
       </section>
 
-      <EmptyState
-        icon={Sparkles}
-        title="Prêts à démarrer"
-        text="Vos comptes et vos catégories sont en place. Le bouton « + » permettra de saisir les dépenses à la prochaine étape."
-      />
+      {recent && tree && accounts && (
+        recent.length === 0 ? (
+          <EmptyState
+            icon={Receipt}
+            title="Aucune dépense"
+            text="Touchez « + » en bas à droite : montant, catégorie, Besoin ou Envie, c'est enregistré."
+          />
+        ) : (
+          <section className="group">
+            <h3 className="group-title">Dernières dépenses</h3>
+            <div className="list glass">
+              {recent.map((e) => (
+                <ExpenseRow
+                  key={e.id}
+                  expense={e}
+                  tree={tree}
+                  accounts={accounts}
+                  onClick={() => onOpen({ type: 'expense', id: e.id })}
+                />
+              ))}
+            </div>
+          </section>
+        )
+      )}
     </>
   )
 }

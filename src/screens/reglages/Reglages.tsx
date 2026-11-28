@@ -3,10 +3,10 @@
  * Les sections Revenus récurrents, Synchro, Import CSV et Sauvegarde arriveront avec leurs étapes.
  */
 import { useEffect, useState } from 'react'
-import { Bell, HardDrive, Info, Landmark, Moon, ShieldCheck, Smartphone, Sun, SunMoon, Tags, Users } from 'lucide-react'
+import { Banknote, Bell, HardDrive, Info, Landmark, Moon, ShieldCheck, Smartphone, Sun, SunMoon, Tags, Users } from 'lucide-react'
 import { Segmented } from '../../components/ui/Segmented'
 import { Group, money, NavRow } from '../../components/ui/Form'
-import { useAccounts, useCategoryTree, useCurrentPersonId, usePersons, useSettings } from '../../data/hooks'
+import { useAccounts, useCategoryTree, useCurrentPersonId, useIncomes, usePersons, useSettings } from '../../data/hooks'
 import type { ThemePreference } from '../../lib/theme'
 import { isStandalone, requestPersistentStorage, type PersistState } from '../../lib/pwa'
 import type { Navigate, SettingsRoute } from './routes'
@@ -16,6 +16,9 @@ import { CompteEdit } from './CompteEdit'
 import { Categories } from './Categories'
 import { CategorieEdit } from './CategorieEdit'
 import { Alerte } from './Alerte'
+import { Revenus } from './Revenus'
+import { IncomeForm } from '../saisie/IncomeForm'
+import { RevenuEdit } from './Revenus'
 
 interface Props {
   route: SettingsRoute
@@ -51,6 +54,12 @@ export function SettingsRouter({ route, navigate, back, isBack, theme, onThemeCh
     case 'alerte':
       page = <Alerte done={back} />
       break
+    case 'revenus':
+      page = <Revenus navigate={navigate} />
+      break
+    case 'revenu':
+      page = route.id ? <RevenuEdit id={route.id} done={back} /> : <IncomeForm onDone={back} doneAfterCreate />
+      break
   }
   const key = route.name + ('id' in route ? `-${route.id}` : '')
   return (
@@ -81,6 +90,7 @@ function ReglagesRoot({
   const accounts = useAccounts()
   const cats = useCategoryTree()
   const settings = useSettings()
+  const incomes = useIncomes()
   const me = persons?.find((p) => p.id === meId)
   const partner = persons?.find((p) => p.id !== meId)
 
@@ -115,6 +125,13 @@ function ReglagesRoot({
           label="Catégories et budgets"
           value={cats?.length ?? ''}
           onClick={() => navigate({ name: 'categories' })}
+        />
+        <NavRow
+          icon={Banknote}
+          iconColor="var(--positive)"
+          label="Revenus"
+          value={incomes?.length ? incomes.length : ''}
+          onClick={() => navigate({ name: 'revenus' })}
         />
         <NavRow
           icon={Bell}

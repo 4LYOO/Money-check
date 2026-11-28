@@ -11,7 +11,8 @@ Le cahier des charges complet est dans [`docs/cahier-des-charges.md`](docs/cahie
 |---|---|---|
 | 0 | Fondations : PWA, design Liquid Glass, 5 onglets + bouton « + », glissement, Réglages | Fait |
 | 1 | Données : modèle complet, Dexie, premier lancement, comptes, catégories et budgets | Fait |
-| 2 – 11 | Saisie, calendrier, accueil, budgets, objectifs, stats, sauvegarde, synchro, import CSV, finitions | À faire |
+| 2 | Saisie en 3 gestes, détails, commerçants, revenus, modification et suppression | Fait |
+| 3 – 11 | Calendrier, accueil, budgets, objectifs, stats, sauvegarde, synchro, import CSV, finitions | À faire |
 
 ## Développement
 
@@ -28,6 +29,7 @@ npm test           # tests automatiques (données, montants)
 ```
 src/
   components/navigation/  barre d'onglets, pager (glissement entre onglets)
+  components/saisie/      pavé numérique, grille des catégories, commerçant
   components/ui/          composants visuels (feuille modale, formulaires, contrôle segmenté...)
   data/                   stockage local : modèle, base Dexie, lectures et écritures
   screens/                un fichier par écran (onboarding/, reglages/ : sous-pages)

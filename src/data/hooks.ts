@@ -5,6 +5,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from './db'
 import { settingsFromRecords } from './settings'
+import { merchantsFromExpenses } from './expenses'
 import type { Category } from './types'
 
 const byOrder = <T extends { order: number }>(a: T, b: T) => a.order - b.order
@@ -50,4 +51,41 @@ export function useSettings() {
 
 export function useCurrentPersonId() {
   return useLiveQuery(async () => ((await db.device.get('personId'))?.value as string | undefined) ?? null)
+}
+
+/** Dernières dépenses (les plus récentes d'abord, à date égale la dernière saisie d'abord). */
+export function useRecentExpenses(limit = 5) {
+  return useLiveQuery(async () => {
+    const list = await db.expenses
+      .orderBy('date')
+      .reverse()
+      .filter((e) => e.deletedAt === null)
+      .limit(limit * 4)
+      .toArray()
+    return list
+      .sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt))
+      .slice(0, limit)
+  }, [limit])
+}
+
+/** Commerçants connus (pour l'autocomplétion). */
+export function useMerchants() {
+  return useLiveQuery(async () => merchantsFromExpenses(await db.expenses.toArray()))
+}
+
+export function useIncomes() {
+  return useLiveQuery(async () =>
+    (await db.incomes.filter((i) => i.deletedAt === null).toArray()).sort(
+      (a, b) => Number(b.recurring) - Number(a.recurring) || b.date.localeCompare(a.date),
+    ),
+  )
+}
+
+/** Compte par défaut : le premier compte de la personne du téléphone, sinon le premier compte. */
+export function useDefaultAccountId() {
+  return useLiveQuery(async () => {
+    const me = (await db.device.get('personId'))?.value as string | undefined
+    const accounts = (await db.accounts.filter((a) => a.deletedAt === null).toArray()).sort((a, b) => a.order - b.order)
+    return (accounts.find((a) => a.ownerId === me) ?? accounts[0])?.id ?? null
+  })
 }
