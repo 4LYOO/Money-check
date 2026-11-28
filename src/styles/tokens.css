@@ -49,6 +49,8 @@
   --accent: #3d6bff;
   --accent-fill: #2f5fe6; /* fonds pleins sous texte blanc (contraste >= 4,5:1) */
   --accent-soft: rgba(61, 107, 255, 0.14);
+  /* Barre du bas : onglet actif et bouton « + » */
+  --tab-active: var(--accent);
   --positive: #1f9d6b;
   --warning: #d98a00;
   --danger: #e0434f;
@@ -119,6 +121,8 @@
 
   --accent: #7c9dff;
   --accent-fill: #4a66f0;
+  /* Barre du bas : bleu franc et saturé (bleu système iOS en mode sombre), pas pastel */
+  --tab-active: #0a84ff;
   --accent-soft: rgba(124, 157, 255, 0.18);
   --positive: #3ccf91;
   --warning: #ffb547;
