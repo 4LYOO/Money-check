@@ -7,6 +7,7 @@ import { db } from './db'
 import { settingsFromRecords } from './settings'
 import { merchantsFromExpenses } from './expenses'
 import { accountAlerts } from '../domain/alerts'
+import { monthBounds, monthSummary, spentByCategory } from '../domain/month'
 import { todayIso } from '../lib/dates'
 import type { Category } from './types'
 
@@ -118,5 +119,21 @@ export function useAccountAlerts() {
       db.settings.toArray(),
     ])
     return accountAlerts(accounts, recurrings, incomes, settingsFromRecords(settings).alertThresholdCents, todayIso())
+  })
+}
+
+/** Résumé du mois en cours : reste à vivre, budget par jour, dépensé par catégorie. */
+export function useMonthSummary() {
+  return useLiveQuery(async () => {
+    const today = todayIso()
+    const [incomes, recurrings, goals, expenses] = await Promise.all([
+      db.incomes.toArray(),
+      db.recurrings.toArray(),
+      db.goals.toArray(),
+      db.expenses.toArray(),
+    ])
+    const summary = monthSummary({ today, incomes, recurrings, goals, expenses })
+    const { start, end } = monthBounds(today)
+    return { summary, spent: spentByCategory(expenses, start, end), today }
   })
 }

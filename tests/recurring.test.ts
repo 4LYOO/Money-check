@@ -35,6 +35,12 @@ beforeEach(async () => {
 const generated = async () => (await db.expenses.where('recurringId').notEqual('').toArray()).filter((e) => e.source === 'recurrente')
 
 describe('génération automatique', () => {
+  it('à la création, ajoute le prélèvement déjà passé ce mois-ci mais pas les mois précédents', async () => {
+    const r = await createRecurring({ ...input, startDate: '2025-06-05' }, '2026-03-20')
+    expect((await generated()).map((e) => e.date)).toEqual(['2026-03-05'])
+    expect(r.activeSince).toBe('2026-03-01')
+  })
+
   it('ne remplit pas le passé à la création', async () => {
     const r = await createRecurring(input, '2026-03-02')
     expect(r.dayOfMonth).toBe(5)

@@ -13,7 +13,8 @@ Le cahier des charges complet est dans [`docs/cahier-des-charges.md`](docs/cahie
 | 1 | Données : modèle complet, Dexie, premier lancement, comptes, catégories et budgets | Fait |
 | 2 | Saisie en 3 gestes, détails, commerçants, revenus, modification et suppression | Fait |
 | 3 | Charges récurrentes, génération automatique, calendrier, 30 prochains jours, alerte compte juste | Fait |
-| 4 – 11 | Accueil, budgets, objectifs, stats, sauvegarde, synchro, import CSV, finitions | À faire |
+| 4 | Accueil : reste à vivre et détail du calcul, budget par jour, progression, prochains prélèvements, jauges | Fait |
+| 5 – 11 | Budgets, objectifs, stats, sauvegarde, synchro, import CSV, finitions | À faire |
 
 ## Développement
 
