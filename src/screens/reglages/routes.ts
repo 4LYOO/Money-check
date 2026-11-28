@@ -1,0 +1,21 @@
+/** Navigation à l'intérieur de la feuille Réglages (pile de pages). */
+export type SettingsRoute =
+  | { name: 'root' }
+  | { name: 'personnes' }
+  | { name: 'comptes' }
+  | { name: 'compte'; id: string | null } // null = nouveau compte
+  | { name: 'categories' }
+  | { name: 'categorie'; id: string | null } // null = nouvelle catégorie
+  | { name: 'alerte' }
+
+export const ROUTE_TITLES: Record<SettingsRoute['name'], string> = {
+  root: 'Réglages',
+  personnes: 'Personnes',
+  comptes: 'Comptes',
+  compte: 'Compte',
+  categories: 'Catégories et budgets',
+  categorie: 'Catégorie',
+  alerte: "Seuil d'alerte",
+}
+
+export type Navigate = (route: SettingsRoute) => void

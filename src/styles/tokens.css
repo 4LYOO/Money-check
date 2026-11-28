@@ -1,0 +1,143 @@
+/* =========================================================================
+   Design system « Liquid Glass » — jetons (couleurs, verre, ombres, typo)
+   Thème clair par défaut, thème sombre via [data-theme='dark'].
+   ========================================================================= */
+
+:root {
+  color-scheme: light;
+
+  /* Typographie : police système Apple, rien n'est chargé de l'extérieur */
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, 'Helvetica Neue', Arial, sans-serif;
+  --font-rounded: ui-rounded, -apple-system, 'SF Pro Rounded', system-ui, sans-serif;
+
+  --fs-largetitle: 34px;
+  --fs-title: 22px;
+  --fs-headline: 17px;
+  --fs-body: 16px;
+  --fs-footnote: 13px;
+  --fs-caption: 11px;
+
+  /* Rayons et espacements */
+  --r-xl: 30px;
+  --r-lg: 24px;
+  --r-md: 18px;
+  --r-sm: 12px;
+  --space: 16px;
+  --page-x: 16px;
+
+  /* Zones sûres de l'iPhone */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --tabbar-h: 64px;
+  --tabbar-bottom: max(var(--safe-bottom), 14px);
+
+  /* Couleurs — clair */
+  --bg: #eef1f8;
+  --blob-1: rgba(120, 150, 255, 0.55);
+  --blob-2: rgba(255, 170, 200, 0.45);
+  --blob-3: rgba(110, 220, 200, 0.42);
+  --blob-4: rgba(255, 210, 140, 0.38);
+
+  --text: #0d1324;
+  --text-2: rgba(13, 19, 36, 0.62);
+  --text-3: rgba(13, 19, 36, 0.4);
+  --separator: rgba(13, 19, 36, 0.08);
+
+  --accent: #3d6bff;
+  --accent-fill: #3d6bff; /* fonds pleins sous texte blanc */
+  --accent-soft: rgba(61, 107, 255, 0.14);
+  --positive: #1f9d6b;
+  --warning: #d98a00;
+  --danger: #e0434f;
+
+  /* Verre */
+  --glass-blur: 22px;
+  --glass-saturate: 190%;
+  --glass-bg-top: rgba(255, 255, 255, 0.62);
+  --glass-bg-bottom: rgba(255, 255, 255, 0.38);
+  --glass-strong-top: rgba(255, 255, 255, 0.78);
+  --glass-strong-bottom: rgba(255, 255, 255, 0.58);
+  --glass-rim: rgba(255, 255, 255, 0.95); /* liseré lumineux du haut */
+  --glass-rim-low: rgba(255, 255, 255, 0.25);
+  --glass-edge: rgba(13, 19, 36, 0.06);
+  --glass-veil: rgba(255, 255, 255, 0); /* voile de contraste */
+  --bubble-bg: rgba(255, 255, 255, 0.7);
+
+  /* Ombres en couches : large et douce + fine et proche */
+  --shadow-card:
+    0 18px 40px -18px rgba(30, 40, 80, 0.28),
+    0 2px 6px -1px rgba(30, 40, 80, 0.08);
+  --shadow-float:
+    0 24px 60px -16px rgba(30, 40, 80, 0.38),
+    0 6px 16px -4px rgba(30, 40, 80, 0.14),
+    0 1px 2px rgba(30, 40, 80, 0.08);
+
+  --backdrop: rgba(10, 14, 30, 0.28);
+
+  /* Mouvement : courbe proche des ressorts iOS (pour les transitions CSS) */
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #070a16;
+  --blob-1: rgba(70, 95, 255, 0.5);
+  --blob-2: rgba(190, 60, 150, 0.36);
+  --blob-3: rgba(20, 160, 150, 0.36);
+  --blob-4: rgba(255, 140, 60, 0.22);
+
+  --text: #f3f5fb;
+  --text-2: rgba(243, 245, 251, 0.66);
+  --text-3: rgba(243, 245, 251, 0.42);
+  --separator: rgba(255, 255, 255, 0.09);
+
+  --accent: #7c9dff;
+  --accent-fill: #4a66f0;
+  --accent-soft: rgba(124, 157, 255, 0.18);
+  --positive: #3ccf91;
+  --warning: #ffb547;
+  --danger: #ff6b74;
+
+  --glass-bg-top: rgba(40, 48, 78, 0.5);
+  --glass-bg-bottom: rgba(20, 24, 44, 0.42);
+  --glass-strong-top: rgba(46, 54, 86, 0.72);
+  --glass-strong-bottom: rgba(24, 28, 50, 0.66);
+  --glass-rim: rgba(255, 255, 255, 0.32);
+  --glass-rim-low: rgba(255, 255, 255, 0.05);
+  --glass-edge: rgba(255, 255, 255, 0.07);
+  --glass-veil: rgba(6, 8, 18, 0.12);
+  --bubble-bg: rgba(255, 255, 255, 0.14);
+
+  --shadow-card:
+    0 20px 44px -18px rgba(0, 0, 0, 0.7),
+    0 2px 6px -1px rgba(0, 0, 0, 0.35);
+  --shadow-float:
+    0 26px 60px -14px rgba(0, 0, 0, 0.8),
+    0 6px 16px -4px rgba(0, 0, 0, 0.45),
+    0 1px 2px rgba(0, 0, 0, 0.4);
+
+  --backdrop: rgba(0, 0, 0, 0.45);
+}
+
+/* Transparence réduite : verre nettement plus opaque */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-bg-top: rgba(255, 255, 255, 0.96);
+    --glass-bg-bottom: rgba(248, 249, 252, 0.94);
+    --glass-strong-top: #ffffff;
+    --glass-strong-bottom: #f8f9fc;
+    --bubble-bg: rgba(13, 19, 36, 0.08);
+  }
+  [data-theme='dark'] {
+    --glass-bg-top: rgba(30, 35, 56, 0.97);
+    --glass-bg-bottom: rgba(24, 28, 46, 0.96);
+    --glass-strong-top: #262c46;
+    --glass-strong-bottom: #1d2238;
+    --bubble-bg: rgba(255, 255, 255, 0.12);
+  }
+}
