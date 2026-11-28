@@ -10,7 +10,8 @@ import { DEFAULT_ACCOUNTS } from '../../data/defaults'
 import { completeOnboarding } from '../../data/setup'
 import { requestPersistentStorage } from '../../lib/pwa'
 import { RestoreBackup } from '../reglages/Sauvegarde'
-import { JoinSpace } from '../reglages/Synchro'
+import { lazy, Suspense } from 'react'
+const JoinSpace = lazy(() => import('../reglages/Synchro').then((m) => ({ default: m.JoinSpace })))
 import { usePersons } from '../../data/hooks'
 import { setCurrentPersonId } from '../../data/device'
 
@@ -40,7 +41,7 @@ function RestoreOnboarding({ via, onCancel }: { via: 'restore' | 'join'; onCance
   const persons = usePersons()
   const [me, setMe] = useState<string | null>(null)
   return (
-    <div className="onboarding">
+    <main className="onboarding">
       <div className="onboarding-top">
         <button className="icon-button sheet-back" onClick={onCancel} aria-label="Retour">
           <ChevronLeft size={22} strokeWidth={2} />
@@ -57,7 +58,9 @@ function RestoreOnboarding({ via, onCancel }: { via: 'restore' | 'join'; onCance
                   <h1>Rejoindre mon couple</h1>
                   <p>Scannez le QR code affiché sur l'autre iPhone (Réglages › Synchro), ou saisissez la phrase de récupération.</p>
                 </header>
-                <JoinSpace withLocalData={false} onJoined={() => setRestored(true)} />
+                <Suspense fallback={null}>
+                  <JoinSpace withLocalData={false} onJoined={() => setRestored(true)} />
+                </Suspense>
               </>
             ) : (
               <>
@@ -107,7 +110,7 @@ function RestoreOnboarding({ via, onCancel }: { via: 'restore' | 'join'; onCance
           <p className="form-error">Cette sauvegarde ne contient aucune personne.</p>
         )}
       </div>
-    </div>
+    </main>
   )
 }
 
@@ -153,7 +156,7 @@ function NewOnboarding({ onRestore, onJoin }: { onRestore: () => void; onJoin: (
   }
 
   return (
-    <div className="onboarding">
+    <main className="onboarding">
       <div className="onboarding-top">
         {step > 0 ? (
           <button className="icon-button sheet-back" onClick={() => go(step - 1)} aria-label="Retour">
@@ -162,7 +165,7 @@ function NewOnboarding({ onRestore, onJoin }: { onRestore: () => void; onJoin: (
         ) : (
           <span style={{ width: 44 }} />
         )}
-        <div className="dots" aria-label={`Étape ${step + 1} sur ${STEPS}`}>
+        <div className="dots" role="img" aria-label={`Étape ${step + 1} sur ${STEPS}`}>
           {Array.from({ length: STEPS }, (_, i) => (
             <span key={i} className={i === step ? 'is-active' : ''} />
           ))}
@@ -352,6 +355,6 @@ function NewOnboarding({ onRestore, onJoin }: { onRestore: () => void; onJoin: (
           </>
         )}
       </div>
-    </div>
+    </main>
   )
 }

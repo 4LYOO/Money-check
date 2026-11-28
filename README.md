@@ -20,7 +20,7 @@ Le cahier des charges complet est dans [`docs/cahier-des-charges.md`](docs/cahie
 | 8 | Sauvegarde : export chiffré (mot de passe), restauration par fusion, rappel après 30 jours | Fait |
 | 9 | Synchro chiffrée : relais Cloudflare, appairage QR code, phrase de récupération, journal + conflits | Fait |
 | 10 | Import CSV : La Banque Postale, Revolut, CIC (+ autre banque), classement auto, doublons, validation | Fait |
-| 11 | Finitions | À faire |
+| 11 | Finitions : accessibilité (audit axe sans violation), performance, états vides, mode sombre, animations | Fait |
 
 ## Développement
 
@@ -52,6 +52,14 @@ worker/                   relais Cloudflare Worker (voir worker/README.md)
 
 Règles : montants en centimes (entiers), dates ISO 8601, aucune ressource externe
 (pas de CDN, pas d'analytics), interface 100 % en français, aucun émoji.
+
+Accessibilité : contrastes vérifiés (axe-core, WCAG 2 AA), zones tactiles de 44 px,
+zoom autorisé, champs en 16 px (pas de zoom iOS), `prefers-reduced-motion` et
+`prefers-reduced-transparency` respectés, couleurs des graphiques validées pour le daltonisme.
+
+Performance : les écrans lourds (graphiques, synchro, import CSV) ne sont chargés qu'à
+l'ouverture, et chaque onglet n'est construit qu'à sa première visite ; tout reste
+disponible hors ligne (mis en cache par le service worker).
 
 ## Synchro entre les deux iPhone
 

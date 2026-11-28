@@ -300,7 +300,7 @@ export function Heatmap(props: {
   onSelect: (rc: [number, number] | null) => void
 }) {
   return (
-    <div className="heat" data-no-swipe role="grid">
+    <div className="heat" data-no-swipe>
       <span />
       {props.columns.map((c, i) => (
         <span key={i} className="heat-col">
@@ -308,7 +308,7 @@ export function Heatmap(props: {
         </span>
       ))}
       {props.rows.map((r, ri) => (
-        <div key={r.key} className="heat-row" role="row">
+        <div key={r.key} className="heat-row">
           <span className="heat-label">{r.label}</span>
           {r.cells.map((v, ci) => {
             const t = props.max > 0 ? v / props.max : 0

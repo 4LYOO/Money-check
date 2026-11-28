@@ -1282,7 +1282,7 @@
 .account-chips button {
   flex: none;
   white-space: nowrap;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 12px;
   border-radius: 999px;
   font-size: 14px;
@@ -2657,7 +2657,7 @@
 }
 .cat-select {
   font: inherit;
-  font-size: 15px;
+  font-size: 16px; /* >= 16 px : pas de zoom iOS */
   min-height: 36px;
   max-width: 100%;
   padding: 0 10px;
@@ -2727,4 +2727,10 @@
   font-weight: 600;
   color: var(--accent);
   background: var(--accent-soft);
+}
+
+.hero-hint {
+  font-size: var(--fs-footnote);
+  color: var(--text-2);
+  margin-top: 4px;
 }

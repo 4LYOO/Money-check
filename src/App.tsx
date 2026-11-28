@@ -17,7 +17,9 @@ import { Segmented } from './components/ui/Segmented'
 import { Calendrier } from './screens/Calendrier'
 import { Budgets } from './screens/Budgets'
 import { Objectifs } from './screens/Objectifs'
-import { Stats } from './screens/Stats'
+import { lazy, Suspense } from 'react'
+// Les graphiques ne sont chargés qu'à l'ouverture de l'onglet Stats
+const Stats = lazy(() => import('./screens/Stats').then((m) => ({ default: m.Stats })))
 import { SettingsRouter } from './screens/reglages/Reglages'
 import { ROUTE_TITLES, type SettingsRoute } from './screens/reglages/routes'
 import { Onboarding } from './screens/onboarding/Onboarding'
@@ -161,7 +163,9 @@ function MainApp() {
       <Calendrier actions={calendarActions} />,
       <Budgets actions={calendarActions} />,
       <Objectifs actions={goalActions} />,
-      <Stats />,
+      <Suspense fallback={null}>
+        <Stats />
+      </Suspense>,
     ],
     [openEdit, calendarActions, goalActions, openBackup],
   )

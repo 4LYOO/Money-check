@@ -7,7 +7,7 @@
  *   (attribut `data-no-swipe` ou détection automatique) et près des bords de l'écran
  *   (pour ne pas gêner le geste « retour » d'iOS).
  */
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { animateSpring, clamp, MotionValue, rubberBand, springs } from '../../lib/motion'
 
 interface Props {
@@ -34,12 +34,17 @@ function insideHorizontalScroller(el: Element | null, root: Element) {
 }
 
 export function Pager({ pos, active, onActiveChange, pages }: Props) {
-  const rootRef = useRef<HTMLDivElement>(null)
+  const rootRef = useRef<HTMLElement>(null)
   const pageRefs = useRef<(HTMLDivElement | null)[]>([])
   const innerRefs = useRef<(HTMLDivElement | null)[]>([])
   const stopAnim = useRef<() => void>(() => {})
   const selfChange = useRef(false) // vrai si le changement d'onglet vient d'un glissement
   const count = pages.length
+  // Onglets déjà construits : l'actif et ses voisins (pour que le glissement montre la page suivante)
+  const [mounted, setMounted] = useState(() => new Set([active - 1, active, active + 1]))
+  useEffect(() => {
+    setMounted((m) => (m.has(active - 1) && m.has(active) && m.has(active + 1) ? m : new Set([...m, active - 1, active, active + 1])))
+  }, [active])
 
   // Place chaque page selon la position courante (appelé à chaque image pendant un geste).
   useLayoutEffect(() => {
@@ -180,7 +185,7 @@ export function Pager({ pos, active, onActiveChange, pages }: Props) {
   }, [pos, count, active, onActiveChange])
 
   return (
-    <div className="pager" ref={rootRef}>
+    <main className="pager" ref={rootRef}>
       {pages.map((page, i) => (
         <div
           key={i}
@@ -198,10 +203,10 @@ export function Pager({ pos, active, onActiveChange, pages }: Props) {
               innerRefs.current[i] = el
             }}
           >
-            {page}
+            {mounted.has(i) ? page : null}
           </div>
         </div>
       ))}
-    </div>
+    </main>
   )
 }
