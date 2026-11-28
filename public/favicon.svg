@@ -1,27 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Icône Money Check « Pot commun » : deux pièces qui se chevauchent sur fond sombre -->
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2a3cff"/>
-      <stop offset="0.55" stop-color="#5a2fd6"/>
-      <stop offset="1" stop-color="#0d1240"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1c21"/>
+      <stop offset="1" stop-color="#040406"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0.3" cy="0.2" r="0.8">
-      <stop offset="0" stop-color="#7fd8ff" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#7fd8ff" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0.14"/>
+    <linearGradient id="c1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c9d6ff"/>
     </linearGradient>
-    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.1"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0.35"/>
+    <linearGradient id="c2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fb2ff"/>
+      <stop offset="1" stop-color="#2f6bff"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" fill="url(#bg)"/>
-  <rect width="512" height="512" fill="url(#glow)"/>
-  <circle cx="206" cy="256" r="118" fill="url(#glass)" stroke="url(#rim)" stroke-width="5"/>
-  <circle cx="306" cy="256" r="118" fill="url(#glass)" stroke="url(#rim)" stroke-width="5"/>
-  <path d="M214 262 l30 30 l58 -66" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- deux pièces qui se chevauchent : le pot commun du couple -->
+  <circle cx="420" cy="540" r="230" fill="url(#c2)"/>
+  <circle cx="604" cy="484" r="230" fill="url(#c1)"/>
+  <circle cx="604" cy="484" r="230" fill="none" stroke="#050507" stroke-width="28"/>
+  <!-- euro gravé dans la pièce claire -->
+  <path d="M698.9 400.8 A112 112 0 1 0 698.9 567.2" fill="none" stroke="#0b0c10" stroke-width="36" stroke-linecap="round"/><path d="M465.0 461.6 H637.4 M465.0 506.4 H628.5" fill="none" stroke="#0b0c10" stroke-width="29.5" stroke-linecap="round"/>
 </svg>
