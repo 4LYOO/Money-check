@@ -21,7 +21,7 @@ function resolve(pref: ThemePreference): 'light' | 'dark' {
 export function applyTheme(pref: ThemePreference) {
   const theme = resolve(pref)
   document.documentElement.dataset.theme = theme
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0b1020' : '#eef1f8')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#000000' : '#eef1f8')
 }
 
 export function useTheme() {
