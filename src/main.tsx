@@ -8,6 +8,7 @@ import './styles/tokens.css'
 import './styles/base.css'
 import './styles/glass.css'
 import './styles/app.css'
+import './styles/dark.css'
 
 // Thème appliqué avant le premier rendu (pas de flash)
 applyTheme(getThemePreference())
