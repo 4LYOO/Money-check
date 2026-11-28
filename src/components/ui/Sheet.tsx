@@ -4,16 +4,18 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { X } from 'lucide-react'
+import { ChevronLeft, X } from 'lucide-react'
 
 interface Props {
   open: boolean
   title: string
   onClose: () => void
+  /** Si fourni, un bouton retour s'affiche (navigation dans la feuille). */
+  onBack?: () => void
   children: ReactNode
 }
 
-export function Sheet({ open, title, onClose, children }: Props) {
+export function Sheet({ open, title, onClose, onBack, children }: Props) {
   const [mounted, setMounted] = useState(open)
   const [shown, setShown] = useState(false)
   const sheetRef = useRef<HTMLDivElement>(null)
@@ -83,6 +85,11 @@ export function Sheet({ open, title, onClose, children }: Props) {
         >
           <div className="sheet-grabber" />
           <div className="sheet-header">
+            {onBack && (
+              <button className="icon-button sheet-back" onClick={onBack} aria-label="Retour">
+                <ChevronLeft size={22} strokeWidth={2} />
+              </button>
+            )}
             <h2>{title}</h2>
             <button className="icon-button" onClick={onClose} aria-label="Fermer">
               <X size={20} strokeWidth={2} />

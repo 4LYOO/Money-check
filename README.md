@@ -9,8 +9,8 @@ Le cahier des charges complet est dans [`docs/cahier-des-charges.md`](docs/cahie
 
 | # | Étape | État |
 |---|---|---|
-| 0 | Fondations : PWA, design Liquid Glass, onglets, glissement, Réglages | Fait |
-| 1 | Données (Dexie, premier lancement, catégories) | À faire |
+| 0 | Fondations : PWA, design Liquid Glass, 5 onglets + bouton « + », glissement, Réglages | Fait |
+| 1 | Données : modèle complet, Dexie, premier lancement, comptes, catégories et budgets | Fait |
 | 2 – 11 | Saisie, calendrier, accueil, budgets, objectifs, stats, sauvegarde, synchro, import CSV, finitions | À faire |
 
 ## Développement
@@ -20,6 +20,7 @@ npm install
 npm run dev        # serveur local, accessible depuis le réseau Wi-Fi
 npm run build      # vérification des types + build de production dans dist/
 npm run preview    # sert le build (avec service worker)
+npm test           # tests automatiques (données, montants)
 ```
 
 ## Organisation du code
@@ -27,8 +28,9 @@ npm run preview    # sert le build (avec service worker)
 ```
 src/
   components/navigation/  barre d'onglets, pager (glissement entre onglets)
-  components/ui/          composants visuels (feuille modale, contrôle segmenté...)
-  screens/                un fichier par écran
+  components/ui/          composants visuels (feuille modale, formulaires, contrôle segmenté...)
+  data/                   stockage local : modèle, base Dexie, lectures et écritures
+  screens/                un fichier par écran (onboarding/, reglages/ : sous-pages)
   lib/                    outils (animations à ressort, thème, PWA, formats)
   styles/                 design system : jetons, verre, mise en page
 ```

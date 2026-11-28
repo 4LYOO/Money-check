@@ -28,8 +28,8 @@ export function Accueil() {
 
       <EmptyState
         icon={Sparkles}
-        title="Bienvenue"
-        text="Les fondations sont en place. La configuration du couple et des comptes arrive à la prochaine étape."
+        title="Prêts à démarrer"
+        text="Vos comptes et vos catégories sont en place. Le bouton « + » permettra de saisir les dépenses à la prochaine étape."
       />
     </>
   )
