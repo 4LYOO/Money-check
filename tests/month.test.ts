@@ -100,3 +100,38 @@ describe('jauges', () => {
     expect(m.get('cat-courses')).toBe(150)
   })
 })
+
+import { addMonths, goalProgress } from '../src/domain/goals'
+
+describe('progression d’un objectif', () => {
+  it('avec date : épargne nécessaire par mois', () => {
+    const g = goal({ targetCents: 120000, targetDate: '2026-06-30', initialSavedCents: 20000 })
+    const p = goalProgress(g, [exp({ amountCents: 10000, goalId: g.id, date: '2026-03-02' })], '2026-03-20')
+    expect(p).toMatchObject({ savedCents: 30000, remainingCents: 90000, thisMonthCents: 10000, requiredMonthlyCents: 25000, late: false, reached: false })
+    expect(p.ratio).toBeCloseTo(0.25)
+  })
+
+  it('sans date : date estimée au rythme des 3 derniers mois', () => {
+    const g = goal({ targetCents: 100000, targetDate: null })
+    const versements = ['2026-01-10', '2026-02-10', '2026-03-10'].map((date) => exp({ amountCents: 10000, goalId: g.id, date }))
+    const p = goalProgress(g, versements, '2026-03-20')
+    expect(p.rateMonthlyCents).toBe(10000)
+    expect(p.remainingCents).toBe(70000)
+    expect(p.estimatedMonth).toBe('2026-10')
+    expect(goalProgress(g, [], '2026-03-20').estimatedMonth).toBeNull()
+    // Un seul versement ce mois-ci : rythme = ce versement par mois
+    const one = goalProgress(g, [exp({ amountCents: 20000, goalId: g.id, date: '2026-03-10' })], '2026-03-20')
+    expect(one.rateMonthlyCents).toBe(20000)
+    expect(one.estimatedMonth).toBe('2026-07')
+  })
+
+  it('atteint, ou en retard', () => {
+    const g = goal({ targetCents: 1000, initialSavedCents: 1500, targetDate: '2026-01-31' })
+    expect(goalProgress(g, [], '2026-03-01')).toMatchObject({ reached: true, ratio: 1, late: false, remainingCents: 0 })
+    expect(goalProgress(goal({ targetDate: '2026-01-31' }), [], '2026-03-01').late).toBe(true)
+  })
+
+  it('ajoute des mois', () => {
+    expect(addMonths('2026-11', 3)).toBe('2027-02')
+  })
+})

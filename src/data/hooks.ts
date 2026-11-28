@@ -8,6 +8,7 @@ import { settingsFromRecords } from './settings'
 import { merchantsFromExpenses } from './expenses'
 import { accountAlerts } from '../domain/alerts'
 import { monthBounds, monthSummary, spentByCategory } from '../domain/month'
+import { goalProgress } from '../domain/goals'
 import { todayIso } from '../lib/dates'
 import type { Category } from './types'
 
@@ -135,5 +136,17 @@ export function useMonthSummary() {
     const summary = monthSummary({ today, incomes, recurrings, goals, expenses })
     const { start, end } = monthBounds(today)
     return { summary, spent: spentByCategory(expenses, start, end), today }
+  })
+}
+
+/** Objectifs avec leur progression. */
+export function useGoals() {
+  return useLiveQuery(async () => {
+    const today = todayIso()
+    const [goals, expenses] = await Promise.all([db.goals.toArray(), db.expenses.where('goalId').notEqual('').toArray()])
+    return goals
+      .filter((g) => g.deletedAt === null)
+      .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+      .map((g) => ({ goal: g, progress: goalProgress(g, expenses, today), contributions: expenses.filter((e) => e.goalId === g.id && e.deletedAt === null).sort((a, b) => b.date.localeCompare(a.date)) }))
   })
 }
