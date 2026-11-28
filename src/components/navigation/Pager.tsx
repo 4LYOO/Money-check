@@ -17,6 +17,8 @@ interface Props {
   pages: ReactNode[]
   /** Défilement vertical : true = vers le bas (on réduit la barre), false = vers le haut / en haut */
   onScrollDown?: (down: boolean) => void
+  /** La page active a défilé sous son grand titre (on affiche le petit titre en haut) */
+  onScrolled?: (scrolled: boolean) => void
 }
 
 const EDGE_GUARD = 20 // px ignorés sur les bords gauche et droit
@@ -35,7 +37,7 @@ function insideHorizontalScroller(el: Element | null, root: Element) {
   return false
 }
 
-export function Pager({ pos, active, onActiveChange, pages, onScrollDown }: Props) {
+export function Pager({ pos, active, onActiveChange, pages, onScrollDown, onScrolled }: Props) {
   const rootRef = useRef<HTMLElement>(null)
   const pageRefs = useRef<(HTMLDivElement | null)[]>([])
   const innerRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -95,8 +97,10 @@ export function Pager({ pos, active, onActiveChange, pages, onScrollDown }: Prop
     if (!el || !onScrollDown) return
     let last = el.scrollTop
     onScrollDown(false)
+    onScrolled?.(el.scrollTop > 56)
     const onScroll = () => {
       const y = el.scrollTop
+      onScrolled?.(y > 56)
       if (y < 40) onScrollDown(false)
       else if (y > last + 6) onScrollDown(true)
       else if (y < last - 6) onScrollDown(false)
@@ -104,7 +108,7 @@ export function Pager({ pos, active, onActiveChange, pages, onScrollDown }: Prop
     }
     el.addEventListener('scroll', onScroll, { passive: true })
     return () => el.removeEventListener('scroll', onScroll)
-  }, [active, onScrollDown])
+  }, [active, onScrollDown, onScrolled])
 
   // Geste de glissement horizontal
   useEffect(() => {

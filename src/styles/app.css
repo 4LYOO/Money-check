@@ -218,6 +218,32 @@
 }
 
 /* Lueur intérieure en haut à gauche : suggère la courbure et la réfraction du verre */
+/* Liseré spéculaire : un fin bord dont l'éclat suit la lumière (haut-gauche et bas-droite) */
+.tabbar::before,
+.add-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--lg-rim-hi) 0%,
+    var(--lg-rim-lo) 32%,
+    var(--lg-rim-lo) 62%,
+    var(--lg-rim-mid) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+  z-index: 4;
+}
+
 .tabbar::after,
 .add-button::after {
   content: '';
@@ -233,11 +259,12 @@
 
 .tabbar {
   left: calc(16px + var(--safe-left));
-  /* place laissée au bouton « + » à droite */
-  right: calc(16px + var(--safe-right) + var(--tabbar-h) + 10px);
-  padding: 0 var(--tabbar-pad, 4px);
+  /* largeur explicite (animable) : place laissée au bouton « + » à droite */
+  width: calc(100% - 32px - var(--safe-left) - var(--safe-right) - var(--tabbar-h) - 10px);
+  padding: 0 4px;
   display: flex;
   touch-action: none;
+  overflow: hidden;
 }
 
 /* Bulle de sélection : une lentille de verre plus claire */
@@ -303,15 +330,41 @@
   max-height: 14px;
 }
 
-/* Barre réduite (défilement vers le bas) : plus basse, libellés masqués */
+/* Barre réduite (défilement vers le bas), comme iOS 26 : une petite pastille avec
+   seulement l'onglet actif ; un toucher la rouvre. */
 .tabbar.is-compact,
 .add-button.is-compact {
-  height: calc(var(--tabbar-h) - 14px);
+  height: calc(var(--tabbar-h) - 12px);
+}
+.tabbar.is-compact {
+  width: calc(var(--tabbar-h) + 8px);
+  cursor: pointer;
+}
+.tabbar-item {
+  transition:
+    opacity 0.25s,
+    flex-grow 0.45s var(--ease-spring),
+    min-width 0.45s var(--ease-spring);
+}
+.tabbar.is-compact .tabbar-item:not([aria-selected='true']) {
+  opacity: 0;
+  flex-grow: 0;
+  min-width: 0;
+  pointer-events: none;
 }
 .tabbar.is-compact .tabbar-label {
   opacity: 0;
   max-height: 0;
   transform: translateY(4px);
+}
+.tabbar.is-compact .tabbar-bubble {
+  opacity: 0;
+}
+.tabbar-bubble {
+  transition:
+    opacity 0.25s,
+    background 0.3s,
+    box-shadow 0.3s;
 }
 
 /* Bouton « + » : même verre, rond, symbole en couleur d'accent */
@@ -348,13 +401,16 @@
   mask-image: linear-gradient(to top, #000 45%, transparent 100%);
 }
 
-/* Haut de l'écran : le contenu qui défile sous l'heure et la Dynamic Island est flouté et fondu */
+/* Haut de l'écran (comme une barre de navigation iOS 26) :
+   - au repos, seule une fine zone floutée sous l'heure et la Dynamic Island ;
+   - une fois la page défilée, le flou descend derrière le bouton Réglages et un petit
+     titre centré apparaît. */
 .top-scrim {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: calc(var(--safe-top) + 34px);
+  height: calc(var(--safe-top) + 10px);
   z-index: 19;
   pointer-events: none;
   -webkit-backdrop-filter: blur(12px);
@@ -362,6 +418,34 @@
   background: linear-gradient(to bottom, var(--scrim-top) 0%, var(--scrim-top) 40%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+  transition: height 0.35s var(--ease-out);
+}
+.top-scrim.is-scrolled {
+  height: calc(var(--safe-top) + 84px);
+}
+.top-title {
+  position: absolute;
+  z-index: 20;
+  top: calc(var(--safe-top) + 14px);
+  left: 70px;
+  right: 70px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.25s,
+    transform 0.35s var(--ease-spring);
+}
+.top-title.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 /* ---------- Feuille modale ---------- */

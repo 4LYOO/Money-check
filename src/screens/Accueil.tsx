@@ -57,7 +57,8 @@ export function Accueil({ onOpen, actions, onBackup }: Props) {
       <PageHeader eyebrow={dayLabel(new Date())} title="Accueil" />
 
       {data ? <RemainingCard s={data.summary} /> : <div className="glass card hero-skeleton" />}
-      {data && <MonthProgress s={data.summary} />}
+      {/* Sans revenu ni dépense, la progression n'a pas de sens : on la masque */}
+      {data && (data.summary.incomesCents > 0 || data.summary.variableCents > 0) && <MonthProgress s={data.summary} />}
 
       {alerts?.map((a) => <AlertCard key={a.accountId} alert={a} />)}
 
