@@ -1,16 +1,32 @@
-import { CirclePlus } from 'lucide-react'
-import { EmptyState } from '../components/ui/EmptyState'
-
 /**
- * Saisie — ouverte en feuille par le bouton « + » à droite de la barre d'onglets.
- * La saisie en 3 gestes arrive à l'étape 2.
+ * Contenu de la feuille de saisie (ouverte par le bouton « + » ou pour modifier une opération).
  */
-export function Saisie() {
-  return (
-    <EmptyState
-      icon={CirclePlus}
-      title="Saisie en 3 gestes"
-      text="Montant, catégorie, Besoin ou Envie : la dépense est enregistrée. Disponible à l'étape 2."
-    />
+import { useLiveQuery } from 'dexie-react-hooks'
+import { db } from '../data/db'
+import { ExpenseForm } from './saisie/ExpenseForm'
+import { IncomeForm } from './saisie/IncomeForm'
+
+export type SaisieMode = 'expense' | 'income'
+/** Opération à modifier ; null = nouvelle saisie. */
+export type SaisieTarget = { type: SaisieMode; id: string } | null
+
+export function Saisie({ mode, target, onDone }: { mode: SaisieMode; target: SaisieTarget; onDone: () => void }) {
+  const record = useLiveQuery(
+    async () => {
+      if (!target) return null
+      const r = target.type === 'expense' ? await db.expenses.get(target.id) : await db.incomes.get(target.id)
+      return r ?? null
+    },
+    [target?.type, target?.id],
   )
+  if (target) {
+    if (record === undefined) return null
+    if (record === null) return <p className="saisie-hint">Cette opération n'existe plus.</p>
+    return target.type === 'expense' ? (
+      <ExpenseForm key={target.id} editing={record as never} onDone={onDone} />
+    ) : (
+      <IncomeForm key={target.id} editing={record as never} onDone={onDone} />
+    )
+  }
+  return mode === 'expense' ? <ExpenseForm key="new-expense" /> : <IncomeForm key="new-income" />
 }

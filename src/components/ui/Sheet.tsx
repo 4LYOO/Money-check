@@ -8,14 +8,17 @@ import { ChevronLeft, X } from 'lucide-react'
 
 interface Props {
   open: boolean
-  title: string
+  /** Titre affiché (texte ou contrôle, ex. un sélecteur). */
+  title: ReactNode
+  /** Nom accessible de la feuille, si le titre n'est pas du texte. */
+  label?: string
   onClose: () => void
   /** Si fourni, un bouton retour s'affiche (navigation dans la feuille). */
   onBack?: () => void
   children: ReactNode
 }
 
-export function Sheet({ open, title, onClose, onBack, children }: Props) {
+export function Sheet({ open, title, label, onClose, onBack, children }: Props) {
   const [mounted, setMounted] = useState(open)
   const [shown, setShown] = useState(false)
   const sheetRef = useRef<HTMLDivElement>(null)
@@ -51,7 +54,7 @@ export function Sheet({ open, title, onClose, onBack, children }: Props) {
   return createPortal(
     <div className={`sheet-root${shown ? ' is-open' : ''}`}>
       <div className="sheet-backdrop" onClick={onClose} />
-      <div className="sheet glass-float" ref={sheetRef} role="dialog" aria-modal="true" aria-label={title}>
+      <div className="sheet glass-float" ref={sheetRef} role="dialog" aria-modal="true" aria-label={label ?? (typeof title === 'string' ? title : undefined)}>
         <div
           className="sheet-grabber-zone"
           onPointerDown={(e) => {
@@ -90,7 +93,7 @@ export function Sheet({ open, title, onClose, onBack, children }: Props) {
                 <ChevronLeft size={22} strokeWidth={2} />
               </button>
             )}
-            <h2>{title}</h2>
+            {typeof title === 'string' ? <h2>{title}</h2> : <div className="sheet-title-control">{title}</div>}
             <button className="icon-button" onClick={onClose} aria-label="Fermer">
               <X size={20} strokeWidth={2} />
             </button>

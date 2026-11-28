@@ -2,7 +2,7 @@
  * Coque de l'application : fond vivant, pages (glissement entre onglets),
  * barre d'onglets flottante, bouton « + » de saisie et bouton Réglages accessibles partout.
  */
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import { Plus, Settings } from 'lucide-react'
 import { LiveBackground } from './components/ui/LiveBackground'
 import { Pager } from './components/navigation/Pager'
@@ -12,7 +12,8 @@ import { Sheet } from './components/ui/Sheet'
 import { MotionValue } from './lib/motion'
 import { useTheme } from './lib/theme'
 import { Accueil } from './screens/Accueil'
-import { Saisie } from './screens/Saisie'
+import { Saisie, type SaisieMode, type SaisieTarget } from './screens/Saisie'
+import { Segmented } from './components/ui/Segmented'
 import { Calendrier } from './screens/Calendrier'
 import { Budgets } from './screens/Budgets'
 import { Objectifs } from './screens/Objectifs'
@@ -22,7 +23,6 @@ import { ROUTE_TITLES, type SettingsRoute } from './screens/reglages/routes'
 import { Onboarding } from './screens/onboarding/Onboarding'
 import { useCurrentPersonId } from './data/hooks'
 
-const PAGES = [<Accueil />, <Calendrier />, <Budgets />, <Objectifs />, <Stats />]
 
 export function App() {
   const meId = useCurrentPersonId()
@@ -42,6 +42,8 @@ function MainApp() {
   const [active, setActive] = useState(0)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [saisieOpen, setSaisieOpen] = useState(false)
+  const [saisieMode, setSaisieMode] = useState<SaisieMode>('expense')
+  const [saisieTarget, setSaisieTarget] = useState<SaisieTarget>(null)
   const sheetOpen = settingsOpen || saisieOpen
   const [theme, setTheme] = useTheme()
   // Position continue des pages (ex. 2.35 pendant un glissement), partagée avec la barre.
@@ -65,26 +67,60 @@ function MainApp() {
     setTimeout(() => setStack([{ name: 'root' }]), 500)
   }, [])
   const closeSaisie = useCallback(() => setSaisieOpen(false), [])
+  const openNew = useCallback(() => {
+    setSaisieTarget(null)
+    setSaisieMode('expense')
+    setSaisieOpen(true)
+  }, [])
+  /** Ouvre une opération existante pour la modifier ou la supprimer. */
+  const openEdit = useCallback((target: NonNullable<SaisieTarget>) => {
+    setSaisieTarget(target)
+    setSaisieMode(target.type)
+    setSaisieOpen(true)
+  }, [])
+  const pages = useMemo(
+    () => [<Accueil onOpen={openEdit} />, <Calendrier />, <Budgets />, <Objectifs />, <Stats />],
+    [openEdit],
+  )
 
   return (
     <>
       <LiveBackground />
       <div className={`app${sheetOpen ? ' is-behind-sheet' : ''}`} inert={sheetOpen}>
-        <Pager pos={pos} active={active} onActiveChange={setActive} pages={PAGES} />
+        <Pager pos={pos} active={active} onActiveChange={setActive} pages={pages} />
         <button className="settings-button glass-float" aria-label="Réglages" onClick={() => setSettingsOpen(true)}>
           <Settings size={21} strokeWidth={1.7} />
         </button>
         <TabBar tabs={TABS} active={active} pos={pos} onSelect={setActive} />
-        <button className="add-button glass-float" aria-label="Nouvelle saisie" onClick={() => setSaisieOpen(true)}>
+        <button className="add-button glass-float" aria-label="Nouvelle saisie" onClick={openNew}>
           <Plus size={28} strokeWidth={2} />
         </button>
       </div>
-      <Sheet open={saisieOpen} title="Nouvelle dépense" onClose={closeSaisie}>
-        <Saisie />
+      <Sheet
+        open={saisieOpen}
+        label={saisieTarget ? 'Modifier' : 'Nouvelle saisie'}
+        title={
+          saisieTarget ? (
+            saisieTarget.type === 'expense' ? 'Modifier la dépense' : 'Modifier le revenu'
+          ) : (
+            <Segmented
+              label="Type de saisie"
+              value={saisieMode}
+              onChange={setSaisieMode}
+              options={[
+                { value: 'expense', label: 'Dépense' },
+                { value: 'income', label: 'Revenu' },
+              ]}
+            />
+          )
+        }
+        onClose={closeSaisie}
+      >
+        <Saisie mode={saisieMode} target={saisieTarget} onDone={closeSaisie} />
       </Sheet>
       <Sheet
         open={settingsOpen}
-        title={route.name === 'compte' && !route.id ? 'Nouveau compte' : route.name === 'categorie' && !route.id ? 'Nouvelle catégorie' : ROUTE_TITLES[route.name]}
+        title={route.name === 'compte' && !route.id ? 'Nouveau compte' : route.name === 'categorie' && !route.id ? 'Nouvelle catégorie' : route.name === 'revenu' && !route.id ? 'Nouveau revenu' : ROUTE_TITLES[route.name]}
         onClose={closeSettings}
         onBack={stack.length > 1 ? back : undefined}
       >
