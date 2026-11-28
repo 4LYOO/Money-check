@@ -15,7 +15,8 @@ Le cahier des charges complet est dans [`docs/cahier-des-charges.md`](docs/cahie
 | 3 | Charges récurrentes, génération automatique, calendrier, 30 prochains jours, alerte compte juste | Fait |
 | 4 | Accueil : reste à vivre et détail du calcul, budget par jour, progression, prochains prélèvements, jauges | Fait |
 | 5 | Budgets : jauges par catégorie, détail et budget modifiable, fixes & abonnements, coût annuel | Fait |
-| 6 – 11 | Objectifs, stats, sauvegarde, synchro, import CSV, finitions | À faire |
+| 6 | Objectifs : progression, versements, rythme nécessaire ou date estimée | Fait |
+| 7 – 11 | Stats, sauvegarde, synchro, import CSV, finitions | À faire |
 
 ## Développement
 

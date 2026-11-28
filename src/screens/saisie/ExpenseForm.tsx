@@ -11,7 +11,8 @@ import { Keypad } from '../../components/saisie/Keypad'
 import { MerchantField } from '../../components/saisie/MerchantField'
 import { TextRow } from '../../components/ui/Form'
 import { createExpense, deleteExpense, updateExpense, type MerchantInfo } from '../../data/expenses'
-import { useAccounts, useCategoryTree, useDefaultAccountId, useMerchants } from '../../data/hooks'
+import { useAccounts, useCategoryTree, useDefaultAccountId, useGoals, useMerchants } from '../../data/hooks'
+import { SAVINGS_CATEGORY_ID } from '../../data/defaults'
 import type { Expense, NeedOrWant } from '../../data/types'
 import { relativeDayLabel, todayIso } from '../../lib/dates'
 import { formatCents } from '../../lib/format'
@@ -28,6 +29,7 @@ export function ExpenseForm({ editing, onDone }: Props) {
   const accounts = useAccounts()
   const merchants = useMerchants()
   const defaultAccountId = useDefaultAccountId()
+  const goals = useGoals()
 
   const [text, setText] = useState(editing ? centsToKeypad(editing.amountCents) : '')
   const [categoryId, setCategoryId] = useState<string | null>(editing?.categoryId ?? null)
@@ -36,6 +38,7 @@ export function ExpenseForm({ editing, onDone }: Props) {
   const [accountId, setAccountId] = useState<string | null>(editing?.accountId ?? null)
   const [merchant, setMerchant] = useState(editing?.merchant ?? '')
   const [note, setNote] = useState(editing?.note ?? '')
+  const [goalId, setGoalId] = useState<string | null>(editing?.goalId ?? null)
   const [open, setOpen] = useState(!!editing)
   const [flash, setFlash] = useState(0)
   const [saving, setSaving] = useState(false)
@@ -60,7 +63,10 @@ export function ExpenseForm({ editing, onDone }: Props) {
           : null
 
   const pickCategory = (id: string) => {
-    if (id !== categoryId) setSubcategoryId(null)
+    if (id !== categoryId) {
+      setSubcategoryId(null)
+      setGoalId(null)
+    }
     setCategoryId(id)
   }
 
@@ -81,6 +87,7 @@ export function ExpenseForm({ editing, onDone }: Props) {
     setAccountId(null)
     setMerchant('')
     setNote('')
+    setGoalId(null)
     setOpen(false)
   }
 
@@ -96,6 +103,8 @@ export function ExpenseForm({ editing, onDone }: Props) {
       accountId: account,
       merchant,
       note,
+      // Versement vers un objectif seulement dans la catégorie Épargne
+      goalId: category.id === SAVINGS_CATEGORY_ID ? goalId : null,
     }
     try {
       if (editing) {
@@ -135,6 +144,23 @@ export function ExpenseForm({ editing, onDone }: Props) {
         onCategory={pickCategory}
         onSubcategory={setSubcategoryId}
       />
+
+      {categoryId === SAVINGS_CATEGORY_ID && goals && goals.length > 0 && (
+        <div className="sub-chips" role="radiogroup" aria-label="Objectif d'épargne">
+          {goals.map(({ goal }) => (
+            <button
+              key={goal.id}
+              role="radio"
+              aria-checked={goal.id === goalId}
+              className="sub-chip"
+              style={{ ['--cat' as string]: '#22b3a0' }}
+              onClick={() => setGoalId(goal.id === goalId ? null : goal.id)}
+            >
+              {goal.name}
+            </button>
+          ))}
+        </div>
+      )}
 
       <Disclosure summary={summary} open={open} onToggle={() => setOpen((o) => !o)}>
         <DateRow value={date} onChange={setDate} />

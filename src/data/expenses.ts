@@ -13,6 +13,8 @@ export interface ExpenseInput {
   accountId: Id
   merchant: string | null
   note: string | null
+  /** Versement vers un objectif d'épargne (facultatif). */
+  goalId?: Id | null
 }
 
 const clean = (s: string | null) => {
@@ -38,14 +40,17 @@ export async function createExpense(input: ExpenseInput) {
     source: 'manuel',
     importBank: null,
     recurringId: null,
-    goalId: null,
+    goalId: input.goalId ?? null,
   })
 }
 
 export async function updateExpense(id: Id, input: ExpenseInput) {
   validate(input)
+  const { goalId, ...rest } = input
   await updateRecord<Expense>(db.expenses, id, {
-    ...input,
+    ...rest,
+    // goalId absent : on garde le lien existant
+    ...(goalId !== undefined && { goalId }),
     merchant: clean(input.merchant),
     note: clean(input.note),
   })

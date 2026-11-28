@@ -21,13 +21,15 @@ import { Stats } from './screens/Stats'
 import { SettingsRouter } from './screens/reglages/Reglages'
 import { ROUTE_TITLES, type SettingsRoute } from './screens/reglages/routes'
 import { Onboarding } from './screens/onboarding/Onboarding'
-import { useCategory, useCurrentPersonId } from './data/hooks'
+import { useCategory, useCurrentPersonId, useGoals } from './data/hooks'
 import { generateDueExpenses } from './data/recurring'
 import { useSheetStack } from './lib/useSheetStack'
 import { ChargesList } from './screens/charges/ChargesList'
 import { ChargeEdit } from './screens/charges/ChargeEdit'
 import type { ChargesRoute } from './screens/charges/routes'
 import { CategoryDetail } from './screens/budgets/CategoryDetail'
+import { GoalContribute, GoalDetail, GoalEdit, goalSheetTitle } from './screens/objectifs/GoalSheets'
+import type { GoalRoute } from './screens/objectifs/routes'
 
 
 export function App() {
@@ -55,7 +57,10 @@ function MainApp() {
   // Détail d'une catégorie (onglet Budgets)
   const [categorySheet, setCategorySheet] = useState<{ id: string; month: string } | null>(null)
   const [categoryOpen, setCategoryOpen] = useState(false)
-  const sheetOpen = settingsOpen || saisieOpen || chargesOpen || categoryOpen
+  // Objectifs : détail, modification, versement
+  const [goalOpen, setGoalOpen] = useState(false)
+  const goal = useSheetStack<GoalRoute>({ name: 'edit', id: null })
+  const sheetOpen = settingsOpen || saisieOpen || chargesOpen || categoryOpen || goalOpen
 
   // Prélèvements arrivés à échéance : générés à l'ouverture et à chaque retour au premier plan
   useEffect(() => {
@@ -119,15 +124,34 @@ function MainApp() {
     }),
     [openEdit, resetCharges],
   )
+  const resetGoal = goal.reset
+  const goalActions = useMemo(
+    () => ({
+      openGoal: (id: string) => {
+        resetGoal([{ name: 'detail', id }])
+        setGoalOpen(true)
+      },
+      newGoal: () => {
+        resetGoal([{ name: 'edit', id: null }])
+        setGoalOpen(true)
+      },
+      contribute: (id: string) => {
+        resetGoal([{ name: 'detail', id }, { name: 'verser', id }])
+        setGoalOpen(true)
+      },
+    }),
+    [resetGoal],
+  )
+  const closeGoal = useCallback(() => setGoalOpen(false), [])
   const pages = useMemo(
     () => [
       <Accueil onOpen={openEdit} actions={calendarActions} />,
       <Calendrier actions={calendarActions} />,
       <Budgets actions={calendarActions} />,
-      <Objectifs />,
+      <Objectifs actions={goalActions} />,
       <Stats />,
     ],
-    [openEdit, calendarActions],
+    [openEdit, calendarActions, goalActions],
   )
 
   return (
@@ -143,6 +167,23 @@ function MainApp() {
           <Plus size={28} strokeWidth={2} />
         </button>
       </div>
+      <Sheet
+        open={goalOpen}
+        title={<GoalTitle route={goal.route} />}
+        label="Objectif"
+        onClose={closeGoal}
+        onBack={goal.depth > 1 ? goal.back : undefined}
+      >
+        <div key={JSON.stringify(goal.route)} className={`sheet-page${goal.wentBack ? ' is-back' : ''}`}>
+          {(() => {
+            const nav = { push: goal.push, back: goal.depth > 1 ? goal.back : closeGoal, close: closeGoal, openExpense: calendarActions.openExpense }
+            const r = goal.route
+            if (r.name === 'detail') return <GoalDetail id={r.id} nav={nav} />
+            if (r.name === 'verser') return <GoalContribute id={r.id} nav={nav} />
+            return <GoalEdit id={r.id} nav={nav} />
+          })()}
+        </div>
+      </Sheet>
       <Sheet
         open={categoryOpen}
         title={<CategoryTitle id={categorySheet?.id} />}
@@ -228,4 +269,11 @@ function MainApp() {
 function CategoryTitle({ id }: { id?: string }) {
   const cat = useCategory(id)
   return <h2>{cat?.name ?? ''}</h2>
+}
+
+/** Titre de la feuille Objectif (avec le nom de l'objectif). */
+function GoalTitle({ route }: { route: GoalRoute }) {
+  const goals = useGoals()
+  const name = 'id' in route && route.id ? goals?.find((g) => g.goal.id === route.id)?.goal.name : undefined
+  return <h2>{goalSheetTitle(route, name)}</h2>
 }
