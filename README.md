@@ -16,7 +16,8 @@ Le cahier des charges complet est dans [`docs/cahier-des-charges.md`](docs/cahie
 | 4 | Accueil : reste à vivre et détail du calcul, budget par jour, progression, prochains prélèvements, jauges | Fait |
 | 5 | Budgets : jauges par catégorie, détail et budget modifiable, fixes & abonnements, coût annuel | Fait |
 | 6 | Objectifs : progression, versements, rythme nécessaire ou date estimée | Fait |
-| 7 – 11 | Stats, sauvegarde, synchro, import CSV, finitions | À faire |
+| 7 | Stats : 10 graphiques interactifs, filtre de période, vue tableau | Fait |
+| 8 – 11 | Sauvegarde, synchro, import CSV, finitions | À faire |
 
 ## Développement
 
@@ -34,6 +35,7 @@ npm test           # tests automatiques (données, montants)
 src/
   components/navigation/  barre d'onglets, pager (glissement entre onglets)
   components/saisie/      pavé numérique, grille des catégories, commerçant
+  components/charts/      graphiques SVG (colonnes, courbes, anneau, carte de chaleur…)
   components/ui/          composants visuels (feuille modale, formulaires, contrôle segmenté...)
   data/                   stockage local : modèle, base Dexie, lectures et écritures
   domain/                 calculs purs : échéancier, alertes (testés sans base)
