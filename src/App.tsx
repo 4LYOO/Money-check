@@ -113,7 +113,7 @@ function MainApp() {
   )
   const pages = useMemo(
     () => [
-      <Accueil onOpen={openEdit} />,
+      <Accueil onOpen={openEdit} actions={calendarActions} />,
       <Calendrier actions={calendarActions} />,
       <Budgets />,
       <Objectifs />,

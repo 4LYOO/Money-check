@@ -35,7 +35,13 @@ const fields = (input: RecurringInput) => ({
 
 export async function createRecurring(input: RecurringInput, today = todayIso()) {
   check(input)
-  const r = await createRecord<Recurring>(db.recurrings, { ...fields(input), status: 'actif', activeSince: today })
+  // Génération à partir du 1er du mois en cours : un prélèvement déjà passé ce mois-ci est
+  // ajouté (il compte dans le mois), mais rien n'est créé pour les mois précédents.
+  const r = await createRecord<Recurring>(db.recurrings, {
+    ...fields(input),
+    status: 'actif',
+    activeSince: `${today.slice(0, 7)}-01`,
+  })
   await generateDueExpenses(today)
   return r
 }
@@ -64,7 +70,7 @@ export async function deleteRecurring(id: Id) {
  * Crée les dépenses des prélèvements arrivés à échéance (jusqu'à aujourd'hui inclus).
  * - Identifiant fixe par charge et par date : jamais de doublon, même entre les deux téléphones.
  * - Une dépense générée puis supprimée à la main n'est pas recréée (son identifiant existe encore).
- * - On ne remonte pas avant `activeSince` (création ou reprise après pause).
+ * - On ne remonte pas avant `activeSince` (1er du mois de création, ou jour de reprise après pause).
  * Renvoie le nombre de dépenses créées.
  */
 export async function generateDueExpenses(today = todayIso()): Promise<number> {

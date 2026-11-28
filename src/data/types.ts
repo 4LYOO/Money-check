@@ -99,8 +99,8 @@ export interface Recurring extends SyncFields {
   commitmentEndDate: IsoDate | null
   status: 'actif' | 'pause'
   /**
-   * Date à partir de laquelle les dépenses sont générées : jour de création, ou jour de reprise
-   * après une pause. Évite de remplir le passé à la création ou pendant une pause.
+   * Date à partir de laquelle les dépenses sont générées : 1er du mois de création, ou jour de
+   * reprise après une pause. Évite de remplir les mois passés ou la période de pause.
    */
   activeSince: IsoDate
 }
