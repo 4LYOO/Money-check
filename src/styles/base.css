@@ -14,6 +14,8 @@ body,
 }
 
 html {
+  /* iOS 26 : le document couvre tout l'écran, barre d'état comprise */
+  min-height: min(100lvh, calc(100% + env(safe-area-inset-top, 0px)));
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   background: var(--bg);
