@@ -19,7 +19,8 @@ Le cahier des charges complet est dans [`docs/cahier-des-charges.md`](docs/cahie
 | 7 | Stats : 10 graphiques interactifs, filtre de période, vue tableau | Fait |
 | 8 | Sauvegarde : export chiffré (mot de passe), restauration par fusion, rappel après 30 jours | Fait |
 | 9 | Synchro chiffrée : relais Cloudflare, appairage QR code, phrase de récupération, journal + conflits | Fait |
-| 10 – 11 | Import CSV, finitions | À faire |
+| 10 | Import CSV : La Banque Postale, Revolut, CIC (+ autre banque), classement auto, doublons, validation | Fait |
+| 11 | Finitions | À faire |
 
 ## Développement
 
@@ -41,6 +42,7 @@ src/
   components/ui/          composants visuels (feuille modale, formulaires, contrôle segmenté...)
   data/                   stockage local : modèle, base Dexie, lectures et écritures
   domain/                 calculs purs : échéancier, alertes (testés sans base)
+  import/                 lecture des relevés CSV, classement, doublons
   sync/                   synchro chiffrée : clé du couple, phrase, moteur (journal, fusion)
 worker/                   relais Cloudflare Worker (voir worker/README.md)
   screens/                un fichier par écran (onboarding/, reglages/ : sous-pages)

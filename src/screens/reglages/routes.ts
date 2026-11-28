@@ -10,6 +10,7 @@ export type SettingsRoute =
   | { name: 'revenus' }
   | { name: 'export' }
   | { name: 'synchro' }
+  | { name: 'import' }
   | { name: 'restore' }
   | { name: 'revenu'; id: string | null } // null = nouveau revenu
 
@@ -24,6 +25,7 @@ export const ROUTE_TITLES: Record<SettingsRoute['name'], string> = {
   revenus: 'Revenus',
   export: 'Sauvegarde',
   synchro: 'Synchro',
+  import: 'Import CSV',
   restore: 'Restaurer',
   revenu: 'Revenu',
 }
