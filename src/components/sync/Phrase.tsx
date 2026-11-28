@@ -1,5 +1,5 @@
 /** Phrase de récupération : affichage numéroté, et saisie avec vérification mot à mot. */
-import { isPhraseWord } from '../../sync/space'
+import { isPhraseWord } from '../../sync/phrase'
 
 export function PhraseGrid({ words }: { words: string[] }) {
   return (

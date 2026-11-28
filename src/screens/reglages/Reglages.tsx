@@ -16,8 +16,11 @@ import { CompteEdit } from './CompteEdit'
 import { Categories } from './Categories'
 import { CategorieEdit } from './CategorieEdit'
 import { Alerte } from './Alerte'
-import { Synchro, syncLabel, useSyncState } from './Synchro'
-import { ImportCsv } from './ImportCsv'
+import { lazy, Suspense } from 'react'
+import { syncLabel, useSyncState } from './syncState'
+// Écrans chargés à la demande (liste de mots, QR code, lecteur CSV)
+const Synchro = lazy(() => import('./Synchro').then((m) => ({ default: m.Synchro })))
+const ImportCsv = lazy(() => import('./ImportCsv').then((m) => ({ default: m.ImportCsv })))
 import { ExportBackup, lastBackupLabel, RestoreBackup, useLastBackup } from './Sauvegarde'
 import { Revenus } from './Revenus'
 import { IncomeForm } from '../saisie/IncomeForm'
@@ -79,7 +82,7 @@ export function SettingsRouter({ route, navigate, back, isBack, theme, onThemeCh
   const key = route.name + ('id' in route ? `-${route.id}` : '')
   return (
     <div key={key} className={`sheet-page${isBack ? ' is-back' : ''}`}>
-      {page}
+      <Suspense fallback={null}>{page}</Suspense>
     </div>
   )
 }

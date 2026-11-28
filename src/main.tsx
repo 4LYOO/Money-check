@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { applyTheme, getThemePreference } from './lib/theme'
 import { registerServiceWorker, requestPersistentStorage } from './lib/pwa'
 import './styles/tokens.css'
@@ -17,6 +18,8 @@ void requestPersistentStorage()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
   </StrictMode>,
 )

@@ -10,6 +10,7 @@
 import { useMemo, useState } from 'react'
 import { Archive, ChevronDown, Receipt } from 'lucide-react'
 import { snoozeBackupReminder } from '../data/backup'
+import { useAnimatedNumber } from '../lib/useAnimatedNumber'
 import { PageHeader } from '../components/ui/PageHeader'
 import { EmptyState } from '../components/ui/EmptyState'
 import { ExpenseRow } from '../components/ExpenseRow'
@@ -99,7 +100,7 @@ export function Accueil({ onOpen, actions, onBackup }: Props) {
           />
         ) : (
           <section className="group">
-            <h3 className="group-title">Dernières dépenses</h3>
+            <h2 className="group-title">Dernières dépenses</h2>
             <div className="list glass">
               {recent.map((e) => (
                 <ExpenseRow
@@ -120,7 +121,11 @@ export function Accueil({ onOpen, actions, onBackup }: Props) {
 /** 1. Carte principale. Un toucher déplie le détail du calcul. */
 function RemainingCard({ s }: { s: MonthSummary }) {
   const [open, setOpen] = useState(false)
-  const negative = s.remainingCents < 0
+  const shown = useAnimatedNumber(s.remainingCents)
+  const shownPerDay = useAnimatedNumber(Math.max(0, s.perDayCents))
+  // Aucun revenu saisi : on invite à en ajouter plutôt que d'afficher un dépassement alarmant
+  const noIncome = s.incomesCents === 0
+  const negative = s.remainingCents < 0 && !noIncome
   const lines: [string, number, string?][] = [
     ['Revenus du mois', s.incomesCents, 'reçus et prévus'],
     ['Charges fixes', -s.fixedCents],
@@ -139,8 +144,11 @@ function RemainingCard({ s }: { s: MonthSummary }) {
         <span className="hero-label">Reste à vivre ce mois</span>
         <ChevronDown className="disclosure-chevron" size={18} strokeWidth={2} style={open ? { transform: 'rotate(180deg)' } : undefined} />
       </span>
-      <span className="hero-amount num">{formatCents(s.remainingCents)}</span>
+      <span className="hero-amount num">{noIncome ? '— €' : formatCents(shown)}</span>
       {negative && <span className="hero-note">Le mois est dépassé de {formatCents(-s.remainingCents)}.</span>}
+      {noIncome && (
+        <span className="hero-hint">Ajoutez vos revenus (bouton « + », puis Revenu) pour calculer le reste à vivre.</span>
+      )}
       <span className="hero-sub">
         <span>
           Budget par jour
@@ -148,7 +156,7 @@ function RemainingCard({ s }: { s: MonthSummary }) {
             {s.daysLeft} jour{s.daysLeft > 1 ? 's' : ''} restant{s.daysLeft > 1 ? 's' : ''}
           </span>
         </span>
-        <strong className="num">{negative ? formatCents(0) : formatCents(s.perDayCents)}</strong>
+        <strong className="num">{noIncome ? '— €' : negative ? formatCents(0) : formatCents(shownPerDay)}</strong>
       </span>
       {open && (
         <span className="calc" role="table" aria-label="Détail du calcul">
@@ -226,7 +234,7 @@ function NextCharges(props: {
   if (!next || next.length === 0) return null
   return (
     <section className="group">
-      <h3 className="group-title">Prochains prélèvements</h3>
+      <h2 className="group-title">Prochains prélèvements</h2>
       <div className="list glass">
         {next.map((e) => {
           const cat = props.tree.find((c) => c.id === e.categoryId)
@@ -267,7 +275,7 @@ function TopCategories(props: {
   if (top.length === 0) return null
   return (
     <section className="group">
-      <h3 className="group-title">Catégories les plus entamées</h3>
+      <h2 className="group-title">Catégories les plus entamées</h2>
       <div className="list glass">
         {top.map(({ c, spent, budget }) => (
           <Gauge key={c.id} category={c} spent={spent} budget={budget} />

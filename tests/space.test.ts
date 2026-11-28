@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { deriveSpace, keyToPhrase, newSpaceKey, pairingPayload, parsePairingPayload, phraseToKey } from '../src/sync/space'
+import { deriveSpace, newSpaceKey, pairingPayload, parsePairingPayload } from '../src/sync/space'
+import { keyToPhrase, phraseToKey } from '../src/sync/phrase'
 
 describe('espace de couple', () => {
   it('identifiant et jeton dérivés de la clé, sans la révéler', async () => {

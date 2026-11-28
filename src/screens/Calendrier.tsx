@@ -183,7 +183,7 @@ function MonthGrid(props: {
           <ChevronRight size={20} strokeWidth={2} />
         </button>
       </div>
-      <div className="month-grid" role="grid">
+      <div className="month-grid">
         {WEEKDAYS.map((d, i) => (
           <span key={i} className="month-weekday" aria-hidden="true">
             {d}
@@ -276,7 +276,7 @@ function DayDetail(
 
   return (
     <section className="group">
-      <h3 className="group-title">{relativeDayLabel(day) === "Aujourd'hui" ? "Aujourd'hui" : longDayLabel(day)}</h3>
+      <h2 className="group-title">{relativeDayLabel(day) === "Aujourd'hui" ? "Aujourd'hui" : longDayLabel(day)}</h2>
       <div className="list glass">
         {events.map((e) => (
           <EventRow key={`${e.type}-${e.refId}`} e={e} done={doneIds.has(generatedExpenseId(e.refId, day))} {...rest} />
@@ -327,7 +327,7 @@ function Upcoming(props: ListProps & { events: PlannedEvent[]; doneIds: Set<stri
       </div>
       {days.map((d) => (
         <section key={d} className="group">
-          <h3 className="group-title">{relativeDayLabel(d).length > 8 ? longDayLabel(d) : relativeDayLabel(d)}</h3>
+          <h2 className="group-title">{relativeDayLabel(d).length > 8 ? longDayLabel(d) : relativeDayLabel(d)}</h2>
           <div className="list glass">
             {events
               .filter((e) => e.date === d)

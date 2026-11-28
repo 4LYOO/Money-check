@@ -155,7 +155,8 @@ export function TabBar({ tabs, active, pos, onSelect }: Props) {
   }, [tabs.length, pos])
 
   return (
-    <nav className="tabbar glass-float" ref={barRef} role="tablist" aria-label="Navigation principale">
+    <nav aria-label="Navigation principale">
+    <div className="tabbar glass-float" ref={barRef} role="tablist" aria-label="Onglets">
       <div className="tabbar-bubble" ref={bubbleRef} aria-hidden="true" />
       {tabs.map((tab, i) => {
         const Icon = tab.icon
@@ -187,6 +188,7 @@ export function TabBar({ tabs, active, pos, onSelect }: Props) {
           </button>
         )
       })}
+    </div>
     </nav>
   )
 }

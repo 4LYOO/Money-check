@@ -98,7 +98,7 @@ export function Budgets({ actions }: { actions: BudgetActions }) {
         />
       ) : (
         <section className="group">
-          <h3 className="group-title">Par catégorie</h3>
+          <h2 className="group-title">Par catégorie</h2>
           <div className="list glass">
             {withBudget.map((c) => (
               <Gauge
@@ -115,7 +115,7 @@ export function Budgets({ actions }: { actions: BudgetActions }) {
 
       {without.length > 0 && (
         <section className="group">
-          <h3 className="group-title">Sans budget</h3>
+          <h2 className="group-title">Sans budget</h2>
           <div className="list glass">
             {without.map((c) => {
               const Icon = categoryIcon(c.icon)
@@ -155,7 +155,7 @@ function FixedAndSubscriptions(props: {
 
   return (
     <section className="group">
-      <h3 className="group-title">Fixes & abonnements</h3>
+      <h2 className="group-title">Fixes & abonnements</h2>
       {props.recurrings.length === 0 ? (
         <button className="glass card manage-card row-button" onClick={props.actions.manageCharges}>
           <span className="row-icon" style={{ background: 'var(--accent-fill)' }}>
