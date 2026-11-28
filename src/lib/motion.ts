@@ -40,7 +40,7 @@ export interface SpringOptions {
 /** Préréglages : réponse vive, sans rebond excessif (style iOS). */
 export const springs = {
   page: { stiffness: 380, damping: 38, mass: 1 },
-  bubble: { stiffness: 520, damping: 34, mass: 1 },
+  bubble: { stiffness: 420, damping: 26, mass: 1 },
   soft: { stiffness: 220, damping: 26, mass: 1 },
 } satisfies Record<string, SpringOptions>
 

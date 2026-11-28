@@ -31,8 +31,12 @@
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
 
-  --tabbar-h: 64px;
-  --tabbar-bottom: max(var(--safe-bottom), 14px);
+  /* Hauteur de l'appli : l'écran entier (voir src/lib/viewport.ts pour le bug iOS 26) */
+  --app-h: min(100lvh, calc(100dvh + var(--safe-top)));
+
+  /* Barre d'onglets : position et taille d'iOS 26 (posée au niveau de la barre d'accueil) */
+  --tabbar-h: 62px;
+  --tabbar-bottom: max(calc(var(--safe-bottom) - 12px), 12px);
 
   /* Couleurs — clair */
   --bg: #eef1f8;
@@ -49,8 +53,25 @@
   --accent: #3d6bff;
   --accent-fill: #2f5fe6; /* fonds pleins sous texte blanc (contraste >= 4,5:1) */
   --accent-soft: rgba(61, 107, 255, 0.14);
-  /* Barre du bas : onglet actif et bouton « + » */
-  --tab-active: var(--accent);
+  /* Barre du bas (Liquid Glass) : couleurs système d'iOS */
+  --tab-active: #007aff;
+  --tab-inactive: rgba(28, 28, 30, 0.86);
+  --lg-tint-top: rgba(255, 255, 255, 0.5);
+  --lg-tint-bottom: rgba(255, 255, 255, 0.3);
+  --lg-brightness: 1.04;
+  --lg-spec-top: rgba(255, 255, 255, 0.95);
+  --lg-spec-bottom: rgba(255, 255, 255, 0.45);
+  --lg-edge: rgba(0, 0, 0, 0.06);
+  --lg-edge-strong: rgba(255, 255, 255, 0.85);
+  --lg-glow: rgba(255, 255, 255, 0.55);
+  --lg-glow-low: rgba(255, 255, 255, 0.25);
+  --lg-shadow: rgba(20, 30, 70, 0.22);
+  --lg-shadow-near: rgba(20, 30, 70, 0.12);
+  --lg-bubble: rgba(255, 255, 255, 0.55);
+  --lg-bubble-pressed: rgba(255, 255, 255, 0.72);
+  --lg-bubble-spec: rgba(255, 255, 255, 1);
+  --scrim: rgba(238, 241, 248, 0.55);
+  --scrim-top: rgba(238, 241, 248, 0.6);
   --positive: #1f9d6b;
   --warning: #d98a00;
   --danger: #e0434f;
@@ -121,8 +142,25 @@
 
   --accent: #7c9dff;
   --accent-fill: #4a66f0;
-  /* Barre du bas : bleu franc et saturé (bleu système iOS en mode sombre), pas pastel */
+  /* Barre du bas (Liquid Glass) : verre sombre clair et transparent, bleu système d'iOS */
   --tab-active: #0a84ff;
+  --tab-inactive: rgba(255, 255, 255, 0.9);
+  --lg-tint-top: rgba(255, 255, 255, 0.14);
+  --lg-tint-bottom: rgba(255, 255, 255, 0.06);
+  --lg-brightness: 0.92;
+  --lg-spec-top: rgba(255, 255, 255, 0.42);
+  --lg-spec-bottom: rgba(255, 255, 255, 0.14);
+  --lg-edge: rgba(255, 255, 255, 0.1);
+  --lg-edge-strong: rgba(255, 255, 255, 0.4);
+  --lg-glow: rgba(255, 255, 255, 0.14);
+  --lg-glow-low: rgba(255, 255, 255, 0.06);
+  --lg-shadow: rgba(0, 0, 0, 0.6);
+  --lg-shadow-near: rgba(0, 0, 0, 0.35);
+  --lg-bubble: rgba(255, 255, 255, 0.16);
+  --lg-bubble-pressed: rgba(255, 255, 255, 0.24);
+  --lg-bubble-spec: rgba(255, 255, 255, 0.5);
+  --scrim: rgba(0, 0, 0, 0.55);
+  --scrim-top: rgba(0, 0, 0, 0.55);
   --accent-soft: rgba(124, 157, 255, 0.18);
   --positive: #3ccf91;
   --warning: #ffb547;

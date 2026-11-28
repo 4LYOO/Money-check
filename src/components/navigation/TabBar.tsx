@@ -16,11 +16,13 @@ interface Props {
   active: number
   pos: MotionValue
   onSelect: (index: number) => void
+  /** Barre réduite (défilement vers le bas) */
+  compact?: boolean
 }
 
 const PAD = 5 // marge intérieure de la barre (px), identique au CSS
 
-export function TabBar({ tabs, active, pos, onSelect }: Props) {
+export function TabBar({ tabs, active, pos, onSelect, compact = false }: Props) {
   const barRef = useRef<HTMLDivElement>(null)
   const bubbleRef = useRef<HTMLDivElement>(null)
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([])
@@ -53,10 +55,10 @@ export function TabBar({ tabs, active, pos, onSelect }: Props) {
 
     const paint = () => {
       // Étirement façon goutte, proportionnel à la vitesse
-      const speed = Math.min(Math.abs(v) / 2600, 1)
-      const grow = press * 0.12
-      const sx = 1 + speed * 0.28 + grow
-      const sy = 1 - speed * 0.14 + grow
+      const speed = Math.min(Math.abs(v) / 2400, 1)
+      const grow = press * 0.16
+      const sx = 1 + speed * 0.32 + grow
+      const sy = 1 - speed * 0.16 + grow * 0.9
       bubble.style.width = `${tabW}px`
       bubble.style.transform = `translate3d(${x}px,0,0) scale(${sx},${sy})`
       const center = x + tabW / 2
@@ -116,6 +118,7 @@ export function TabBar({ tabs, active, pos, onSelect }: Props) {
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return
       bar.setPointerCapture(e.pointerId)
+      bar.classList.add('is-pressed')
       dragging = true
       fingerX = localX(e)
       wake()
@@ -128,6 +131,7 @@ export function TabBar({ tabs, active, pos, onSelect }: Props) {
     const onUp = (e: PointerEvent) => {
       if (!dragging) return
       dragging = false
+      bar.classList.remove('is-pressed')
       if (e.type === 'pointerup') {
         const index = clamp(Math.floor((localX(e) - PAD) / tabW), 0, n - 1)
         onSelectRef.current(index)
@@ -156,7 +160,7 @@ export function TabBar({ tabs, active, pos, onSelect }: Props) {
 
   return (
     <nav aria-label="Navigation principale">
-    <div className="tabbar glass-float" ref={barRef} role="tablist" aria-label="Onglets">
+    <div className={`tabbar${compact ? ' is-compact' : ''}`} ref={barRef} role="tablist" aria-label="Onglets">
       <div className="tabbar-bubble" ref={bubbleRef} aria-hidden="true" />
       {tabs.map((tab, i) => {
         const Icon = tab.icon

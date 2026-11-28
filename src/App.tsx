@@ -51,6 +51,8 @@ export function App() {
 
 function MainApp() {
   const [active, setActive] = useState(0)
+  // Barre d'onglets réduite pendant le défilement vers le bas
+  const [compact, setCompact] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [saisieOpen, setSaisieOpen] = useState(false)
   const [saisieMode, setSaisieMode] = useState<SaisieMode>('expense')
@@ -174,13 +176,15 @@ function MainApp() {
     <>
       <LiveBackground />
       <div className={`app${sheetOpen ? ' is-behind-sheet' : ''}`} inert={sheetOpen}>
-        <Pager pos={pos} active={active} onActiveChange={setActive} pages={pages} />
+        <Pager pos={pos} active={active} onActiveChange={setActive} pages={pages} onScrollDown={setCompact} />
+        <div className="top-scrim" aria-hidden="true" />
+        <div className="bottom-scrim" aria-hidden="true" />
         <button className="settings-button glass-float" aria-label="Réglages" onClick={() => setSettingsOpen(true)}>
           <Settings size={21} strokeWidth={1.7} />
         </button>
-        <TabBar tabs={TABS} active={active} pos={pos} onSelect={setActive} />
-        <button className="add-button glass-float" aria-label="Nouvelle saisie" onClick={openNew}>
-          <Plus size={28} strokeWidth={2} />
+        <TabBar tabs={TABS} active={active} pos={pos} onSelect={setActive} compact={compact} />
+        <button className={`add-button${compact ? ' is-compact' : ''}`} aria-label="Nouvelle saisie" onClick={openNew}>
+          <Plus size={compact ? 24 : 27} strokeWidth={2.2} />
         </button>
       </div>
       <Sheet
