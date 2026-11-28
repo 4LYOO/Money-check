@@ -16,6 +16,7 @@ import { SAVINGS_CATEGORY_ID } from '../../data/defaults'
 import type { Expense, NeedOrWant } from '../../data/types'
 import { relativeDayLabel, todayIso } from '../../lib/dates'
 import { formatCents } from '../../lib/format'
+import { haptic } from '../../lib/haptics'
 import { centsToKeypad, keypadToCents, pressKey, type Key } from '../../lib/keypad'
 
 interface Props {
@@ -112,6 +113,7 @@ export function ExpenseForm({ editing, onDone }: Props) {
         onDone?.()
       } else {
         await createExpense(input)
+        haptic()
         setFlash((f) => f + 1)
         showToast(`${formatCents(cents)} · ${category.name}`)
         reset()

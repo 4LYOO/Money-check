@@ -9,6 +9,7 @@
  */
 import { useEffect, useRef } from 'react'
 import { clamp, MotionValue, prefersReducedMotion, springs, springStep } from '../../lib/motion'
+import { haptic } from '../../lib/haptics'
 import type { TabDef } from './tabs'
 
 interface Props {
@@ -16,19 +17,27 @@ interface Props {
   active: number
   pos: MotionValue
   onSelect: (index: number) => void
-  /** Barre réduite (défilement vers le bas) */
+  /** Barre réduite (défilement vers le bas) : seul l'onglet actif reste, dans une pastille */
   compact?: boolean
+  /** Toucher la pastille réduite la rouvre */
+  onExpand?: () => void
 }
 
-const PAD = 5 // marge intérieure de la barre (px), identique au CSS
+const PAD = 4 // marge intérieure de la barre (px), identique au CSS
 
-export function TabBar({ tabs, active, pos, onSelect, compact = false }: Props) {
+export function TabBar({ tabs, active, pos, onSelect, compact = false, onExpand }: Props) {
+  const compactRef = useRef(compact)
+  compactRef.current = compact
+  const onExpandRef = useRef(onExpand)
+  onExpandRef.current = onExpand
   const barRef = useRef<HTMLDivElement>(null)
   const bubbleRef = useRef<HTMLDivElement>(null)
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([])
   const iconRefs = useRef<(HTMLSpanElement | null)[]>([])
   const onSelectRef = useRef(onSelect)
   onSelectRef.current = onSelect
+  const activeRef = useRef(active)
+  activeRef.current = active
 
   useEffect(() => {
     const bar = barRef.current
@@ -117,6 +126,11 @@ export function TabBar({ tabs, active, pos, onSelect, compact = false }: Props) 
 
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return
+      // Barre réduite : un toucher la rouvre (sans changer d'onglet)
+      if (compactRef.current) {
+        onExpandRef.current?.()
+        return
+      }
       bar.setPointerCapture(e.pointerId)
       bar.classList.add('is-pressed')
       dragging = true
@@ -134,6 +148,7 @@ export function TabBar({ tabs, active, pos, onSelect, compact = false }: Props) 
       bar.classList.remove('is-pressed')
       if (e.type === 'pointerup') {
         const index = clamp(Math.floor((localX(e) - PAD) / tabW), 0, n - 1)
+        if (index !== activeRef.current) haptic()
         onSelectRef.current(index)
       }
       wake()
@@ -186,7 +201,12 @@ export function TabBar({ tabs, active, pos, onSelect, compact = false }: Props) 
                 iconRefs.current[i] = el
               }}
             >
-              <Icon size={23} strokeWidth={i === active ? 2 : 1.6} />
+              <Icon
+                size={24}
+                strokeWidth={i === active ? 2.1 : 1.7}
+                fill={i === active ? 'currentColor' : 'none'}
+                fillOpacity={i === active ? 0.18 : 0}
+              />
             </span>
             <span className="tabbar-label">{tab.label}</span>
           </button>

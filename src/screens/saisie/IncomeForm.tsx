@@ -9,6 +9,7 @@ import { useAccounts, useDefaultAccountId } from '../../data/hooks'
 import type { Income, IncomeSource } from '../../data/types'
 import { relativeDayLabel, todayIso } from '../../lib/dates'
 import { formatCents } from '../../lib/format'
+import { haptic } from '../../lib/haptics'
 import { centsToKeypad, keypadToCents, pressKey, type Key } from '../../lib/keypad'
 
 const SOURCE_ICONS: Record<IncomeSource, LucideIcon> = {
@@ -58,6 +59,7 @@ export function IncomeForm({ editing, onDone, doneAfterCreate }: Props) {
       } else {
         await createIncome(input)
         if (doneAfterCreate) return onDone?.()
+        haptic()
         setFlash((f) => f + 1)
         showToast(`+${formatCents(cents)} · ${incomeSourceLabel(source)}`)
         setText('')
