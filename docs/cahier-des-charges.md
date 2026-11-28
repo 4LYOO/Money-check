@@ -235,7 +235,7 @@ Budget par jour = reste à vivre ÷ jours restants dans le mois (aujourd'hui inc
 
 ## 9. Import CSV (La Banque Postale, Revolut, CIC)
 
-- **Avant de coder l'import**, demander un exemple d'export de chaque banque, avec les montants et libellés remplacés par des faux, et construire un lecteur dédié à chaque format.
+- ~~Avant de coder l'import, demander un exemple d'export de chaque banque~~ — décision : import réalisé **sans exemple réel**, d'après les formats connus. Colonnes reconnues par leur nom (plusieurs variantes), choix manuel de la banque et des colonnes si un fichier n'est pas reconnu. À confirmer avec les premiers vrais exports.
 - Points à gérer : séparateur (`;` ou `,`), virgule décimale, encodage (UTF-8 / Latin-1), lignes d'en-tête en trop, colonnes débit/crédit séparées ou montant signé, formats de date.
 - Détection automatique de la banque d'après les colonnes. Le choix manuel reste possible.
 - **Classement automatique** : le libellé bancaire est associé à un commerçant et une catégorie d'après l'historique. L'appli apprend des corrections.

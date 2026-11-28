@@ -13,6 +13,7 @@ import type {
   Expense,
   Goal,
   Income,
+  MerchantRule,
   Person,
   Recurring,
   SettingRecord,
@@ -28,6 +29,7 @@ export class MoneyDb extends Dexie {
   goals!: Table<Goal, string>
   budgets!: Table<Budget, string>
   settings!: Table<SettingRecord, string>
+  merchantRules!: Table<MerchantRule, string>
   device!: Table<DeviceEntry, string>
 
   constructor(name = 'money-check') {
@@ -46,6 +48,8 @@ export class MoneyDb extends Dexie {
       settings: 'id, updatedAt',
       device: 'key',
     })
+    // v2 : règles de classement apprises à l'import CSV
+    this.version(2).stores({ merchantRules: 'id, key, updatedAt' })
   }
 }
 
@@ -62,5 +66,6 @@ export const SYNCED_TABLES = [
   'goals',
   'budgets',
   'settings',
+  'merchantRules',
 ] as const
 export type SyncedTable = (typeof SYNCED_TABLES)[number]

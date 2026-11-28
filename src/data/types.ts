@@ -148,3 +148,15 @@ export interface DeviceEntry {
   key: string
   value: unknown
 }
+
+/**
+ * Règle de classement apprise à l'import CSV : un libellé bancaire (clé normalisée)
+ * → commerçant, catégorie, Besoin/Envie. Identifiant fixe : "rule-<clé>".
+ */
+export interface MerchantRule extends SyncFields {
+  key: string
+  merchant: string
+  categoryId: Id
+  subcategoryId: Id | null
+  kind: NeedOrWant
+}

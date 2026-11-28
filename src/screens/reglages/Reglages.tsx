@@ -3,7 +3,7 @@
  * Les sections Revenus récurrents, Synchro, Import CSV et Sauvegarde arriveront avec leurs étapes.
  */
 import { useEffect, useState } from 'react'
-import { Archive, ArchiveRestore, Banknote, RefreshCw, Bell, HardDrive, Info, Landmark, Moon, ShieldCheck, Smartphone, Sun, SunMoon, Tags, Users } from 'lucide-react'
+import { Archive, ArchiveRestore, Banknote, FileSpreadsheet, RefreshCw, Bell, HardDrive, Info, Landmark, Moon, ShieldCheck, Smartphone, Sun, SunMoon, Tags, Users } from 'lucide-react'
 import { Segmented } from '../../components/ui/Segmented'
 import { Group, money, NavRow } from '../../components/ui/Form'
 import { useAccounts, useCategoryTree, useCurrentPersonId, useIncomes, usePersons, useSettings } from '../../data/hooks'
@@ -17,6 +17,7 @@ import { Categories } from './Categories'
 import { CategorieEdit } from './CategorieEdit'
 import { Alerte } from './Alerte'
 import { Synchro, syncLabel, useSyncState } from './Synchro'
+import { ImportCsv } from './ImportCsv'
 import { ExportBackup, lastBackupLabel, RestoreBackup, useLastBackup } from './Sauvegarde'
 import { Revenus } from './Revenus'
 import { IncomeForm } from '../saisie/IncomeForm'
@@ -55,6 +56,9 @@ export function SettingsRouter({ route, navigate, back, isBack, theme, onThemeCh
       break
     case 'alerte':
       page = <Alerte done={back} />
+      break
+    case 'import':
+      page = <ImportCsv />
       break
     case 'synchro':
       page = <Synchro />
@@ -163,6 +167,10 @@ function ReglagesRoot({
           value={syncLabel(sync)}
           onClick={() => navigate({ name: 'synchro' })}
         />
+      </Group>
+
+      <Group title="Relevés bancaires" footer="La Banque Postale, Revolut, CIC ou autre : lu sur le téléphone, rien n'est envoyé.">
+        <NavRow icon={FileSpreadsheet} iconColor="#2ea4d8" label="Importer un relevé CSV" onClick={() => navigate({ name: 'import' })} />
       </Group>
 
       <Group title="Sauvegarde" footer="Fichier chiffré par un mot de passe, à ranger où vous voulez.">
