@@ -8,7 +8,8 @@
     "build": "npm run typecheck && vite build",
     "preview": "vite preview --host",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "relais": "esbuild worker/src/index.ts --bundle --format=esm --platform=neutral --target=es2022 --banner:js='/* Relais de synchro Money Check : à coller dans l’éditeur de Cloudflare. Généré depuis worker/src. */' --outfile=worker/relais-cloudflare.js"
   },
   "dependencies": {
     "@scure/bip39": "^2.4.0",

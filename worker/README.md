@@ -7,7 +7,28 @@ l'empreinte du jeton d'accès de l'espace (dérivé de la clé, jamais la clé e
 L'offre gratuite de Cloudflare suffit largement (KV : 100 000 lectures et 1 000 écritures par jour ;
 une synchro = une écriture au plus).
 
-## Installation (une seule fois, depuis un ordinateur)
+## Installation depuis le site de Cloudflare (sans ordinateur, recommandé)
+
+Tout se fait dans un navigateur, sur ordinateur ou sur téléphone, avec un compte Cloudflare gratuit.
+Les intitulés exacts du site de Cloudflare peuvent varier légèrement.
+
+1. **Créer l'espace de stockage** : *Storage & Databases → KV → Create* (créer), nom :
+   `money-check-relais`.
+2. **Créer le Worker** : *Compute (Workers) → Workers & Pages → Create → Create Worker*
+   (« Hello World »), nom : `money-check-relais`, puis *Deploy*.
+3. **Coller le code** : ouvrir le Worker → *Edit code* (modifier le code), tout effacer, coller le
+   contenu de [`relais-cloudflare.js`](relais-cloudflare.js), puis *Deploy*.
+4. **Brancher le stockage** : Worker → *Settings → Bindings → Add → KV namespace*.
+   Nom de la variable : `RELAY` (en majuscules, exactement), espace : `money-check-relais`.
+5. **Autoriser l'appli** : Worker → *Settings → Variables and Secrets → Add* :
+   nom `ALLOWED_ORIGIN`, valeur `https://4lyoo.github.io` (sans barre finale), type *Text*.
+   Puis *Deploy* si demandé.
+6. **Noter l'adresse** du Worker, affichée en haut : `https://money-check-relais.<compte>.workers.dev`.
+
+Vérification : ouvrir cette adresse suivie de `/v1/spaces/test/events` doit répondre
+`{"error":"espace invalide"}` (c'est normal : le relais fonctionne et refuse un faux espace).
+
+## Installation en ligne de commande (alternative, depuis un ordinateur)
 
 Il faut [Node.js](https://nodejs.org) (version 20 ou plus) et un compte Cloudflare gratuit.
 
